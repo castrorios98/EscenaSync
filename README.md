@@ -2,7 +2,7 @@
 
 Prototipo de Windows para teatro y presentaciones: el video de fondos va al centro y el de subtítulos a uno o dos laterales. El operador controla ambos con una sola línea de tiempo.
 
-**Prototipo 0.2:** panel separado en Videos, Pantallas y Reproducción. La 0.1 pausaba ambos videos, pero su cuadro visible no cambiaba al retroceder en pausa. La 0.2 habilita la actualización de fotogramas en ambos reproductores durante el salto sin pulsar Reproducir de nuevo; falta verificarlo en Windows. Funciona con archivos locales y no requiere TouchDesigner ni una cuenta.
+**Prototipo 0.2:** panel separado en Videos, Pantallas y Reproducción. La 0.1 pausaba ambos videos, pero su cuadro visible no cambiaba al retroceder en pausa. La 0.2 habilita la actualización de fotogramas en ambos reproductores durante el salto sin pulsar Reproducir de nuevo; Andrés confirmó en Windows que el salto en pausa ahora funciona. Esto no valida aún los proyectores ni un ensayo completo. Funciona con archivos locales y no requiere TouchDesigner ni una cuenta.
 
 ## Ensayo rápido
 
@@ -23,7 +23,7 @@ En vivo use **Extender** en Windows. La pantalla primaria se reserva para el ope
 
 ## Estado
 
-Código fuente del prototipo. Falta validar la compilación y la reproducción en Windows, incluidas pantallas con escalas distintas, los dos MP4 reales y la fluidez en la PC del operador. No usar por primera vez en una función. Sin telemetría, servicio remoto ni automatizaciones de pago.
+Código fuente del prototipo. El usuario confirmó el salto en pausa en Windows. Queda validar la operación en pantallas con escalas distintas, los dos MP4 reales y la fluidez durante un ensayo completo. No usar por primera vez en una función. Sin telemetría, servicio remoto ni automatizaciones de pago.
 
 La reproducción usa un [reloj de WPF](https://learn.microsoft.com/dotnet/api/System.Windows.Media.MediaPlayer.Clock) compartido. No se publican aquí videos ni subtítulos de la iglesia.
 
