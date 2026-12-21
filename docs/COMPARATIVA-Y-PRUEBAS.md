@@ -17,6 +17,18 @@
 - Evitar recodificar mientras se proyecta. Usar MP4 H.264 locales en SSD, mismo FPS de exportación y duración aproximada. Empezar con 1080p a 30 fps; probar 60 fps o 4K por separado, nunca darlos por admitidos.
 - No usar servidor web, cuenta, navegador embebido, IA, grabación, transmisión ni servicios en segundo plano para este flujo.
 
+## Equipos de prueba, sin mínimos inventados
+
+| Equipo | Primera prueba | Qué demuestra |
+|---|---|---|
+| Equipo de proyección: Intel Core i7 y RTX de 8 GB, referidos de memoria | Dos MP4 H.264 a 1080p/30 con los tres proyectores reales | Si funciona con el cableado y la carga del evento. Confirmar modelos, RAM, puertos y frecuencia de salida al probar. |
+| PC de referencia: Ryzen 5 5600, 16 GB de RAM y Radeon RX 550 de 4 GB | Los mismos dos MP4 1080p/30, primero en ventanas y luego con salidas reales | Si alcanza con una GPU más modesta que la RTX descrita, sin inferir cuál CPU es más rápido. |
+| Equipo sin GPU dedicada, si el equipo dispone de uno | Dos MP4 1080p/30; probar el perfil de respaldo si no pasa | Si se puede recomendar un equipo con gráfica integrada. No declarar compatibilidad general con todos los iGPU. |
+
+**Perfil de respaldo:** preparar copias MP4 H.264 a 720p/30 antes del evento; no convertir mientras se proyecta. Si solo hace falta bajar resolución en un video, probar primero con fondos a 720p y subtítulos a 1080p para conservar su legibilidad. Conservar inicio, duración y fps de la exportación de referencia. Repetir el ensayo, medir y aceptar solo las combinaciones que sostengan la sincronía y se lean bien desde las últimas filas.
+
+Separar capacidad de reproducción de capacidad de conexión: la memoria de la tarjeta no acredita cuántos proyectores puede direccionar. Si ambos laterales son idénticos, un distribuidor HDMI puede duplicar esa salida; quedan dos señales distintas de escenario más la pantalla de control. No hay cifras de rendimiento ni requisito mínimo verificados todavía.
+
 ## Banco de prueba para la PC del operador
 
 1. Medir la máquina real, la GPU, la resolución efectiva, el número de salidas y si ambas laterales son señal duplicada. Los datos del equipo disponible no sustituyen a la prueba del recinto.
