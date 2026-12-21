@@ -1,6 +1,8 @@
 # EscenaSync
 
-Prototipo de Windows para teatro y presentaciones: el video de fondos va al centro y el de subtítulos a uno o dos laterales. El operador controla ambos con una sola línea de tiempo. Funciona con archivos locales y no requiere TouchDesigner ni una cuenta.
+Prototipo de Windows para teatro y presentaciones: el video de fondos va al centro y el de subtítulos a uno o dos laterales. El operador controla ambos con una sola línea de tiempo.
+
+**Prototipo 0.2:** panel separado en Videos, Pantallas y Reproducción. La 0.1 pausaba ambos videos, pero su cuadro visible no cambiaba al retroceder en pausa. La 0.2 habilita la actualización de fotogramas en ambos reproductores durante el salto sin pulsar Reproducir de nuevo; falta verificarlo en Windows. Funciona con archivos locales y no requiere TouchDesigner ni una cuenta.
 
 ## Ensayo rápido
 

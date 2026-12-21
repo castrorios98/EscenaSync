@@ -60,6 +60,11 @@ sealed class Panel : Window {
     readonly Slider seek = new Slider { Minimum = 0, Maximum = 1, IsMoveToPointEnabled = true };
     readonly TextBlock status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 16, 0, 0) };
     readonly TextBlock position = new TextBlock();
+    static Brush RGB(byte r, byte g, byte b) { return new SolidColorBrush(Color.FromRgb(r, g, b)); }
+    static readonly Brush CanvasColor = RGB(12, 19, 29), CardColor = RGB(22, 33, 48),
+        EdgeColor = RGB(49, 68, 89), TextColor = RGB(240, 245, 251),
+        HintColor = RGB(180, 199, 217), AccentColor = RGB(113, 216, 231),
+        ButtonColor = RGB(38, 56, 77), HoverColor = RGB(56, 79, 106);
     readonly DispatcherTimer ticker = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
     readonly Button play, pause, black, back, forward, restart;
     readonly List<Output> outputs = new List<Output>();
@@ -80,38 +85,62 @@ sealed class Panel : Window {
 
     public Panel() {
         Title = "EscenaSync · Control de escenario";
-        Width = 810; Height = 660; MinWidth = 660; MinHeight = 480;
+        Width = 870; Height = 720; MinWidth = 620; MinHeight = 470;
+        Background = CanvasColor; Foreground = TextColor;
+        FontFamily = new FontFamily("Segoe UI"); FontSize = 14;
+        UseLayoutRounding = true; SnapsToDevicePixels = true;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        var root = new StackPanel { Margin = new Thickness(24) };
-        root.Children.Add(new TextBlock { Text = "EscenaSync", FontSize = 28, FontWeight = FontWeights.Bold });
-        root.Children.Add(new TextBlock { Text = "Dos videos, una sola línea de tiempo.", Margin = new Thickness(0, 0, 0, 14) });
-        AddFile(root, "1. Video de fondos", background);
-        AddFile(root, "2. Video de subtítulos", subtitles);
+        var root = new StackPanel { Margin = new Thickness(22, 14, 22, 14) };
+        var header = new DockPanel();
+        var badge = new TextBlock { Text = "PROTOTIPO 0.2", Foreground = AccentColor,
+            FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        DockPanel.SetDock(badge, Dock.Right); header.Children.Add(badge);
+        header.Children.Add(new TextBlock { Text = "EscenaSync", FontSize = 29, FontWeight = FontWeights.Bold });
+        root.Children.Add(header);
+        root.Children.Add(new TextBlock { Text = "Fondos al centro · subtítulos a los lados",
+            Foreground = HintColor, Margin = new Thickness(0, 0, 0, 10) });
+        var media = Card(root, "1  ·  Videos");
+        var files = new Grid();
+        files.ColumnDefinitions.Add(new ColumnDefinition()); files.ColumnDefinitions.Add(new ColumnDefinition());
+        var left = new StackPanel { Margin = new Thickness(0, 0, 12, 0) };
+        var right = new StackPanel();
+        files.Children.Add(left); files.Children.Add(right); Grid.SetColumn(right, 1);
+        AddFile(left, "Fondos · pantalla central", background);
+        AddFile(right, "Subtítulos · pantallas laterales", subtitles);
+        media.Children.Add(files);
+        mute.Foreground = HintColor; media.Children.Add(mute);
+        var route = Card(root, "2  ·  Pantallas");
         var mapping = new UniformGrid { Columns = 3 };
         AddSelect(mapping, "Centro · fondos", center);
         AddSelect(mapping, "Lateral 1 · subtítulos", side1);
         AddSelect(mapping, "Lateral 2 · opcional", side2);
-        root.Children.Add(mapping);
-        root.Children.Add(mute);
+        route.Children.Add(mapping);
         mute.Checked += delegate { if (bg != null) bg.IsMuted = true; };
         mute.Unchecked += delegate { if (bg != null) bg.IsMuted = false; };
         var settings = new WrapPanel();
         ButtonFor(settings, "Identificar pantallas", Identify);
         ButtonFor(settings, "Guardar montaje", Save);
         ButtonFor(settings, "Ensayo en ventanas", delegate { Prepare(true); });
-        ButtonFor(settings, "Preparar salidas", delegate { Prepare(false); });
-        root.Children.Add(settings);
-        seek.Margin = new Thickness(0, 15, 0, 4);
-        root.Children.Add(seek); root.Children.Add(position);
+        ButtonFor(settings, "Preparar salidas", delegate { Prepare(false); }, true);
+        route.Children.Add(settings);
+        var transport = Card(root, "3  ·  Reproducción sincronizada");
+        position.FontFamily = new FontFamily("Consolas"); position.FontSize = 24;
+        position.Foreground = AccentColor;
+        transport.Children.Add(position);
+        seek.Margin = new Thickness(0, 6, 0, 3);
+        seek.Foreground = AccentColor;
+        transport.Children.Add(seek);
         var controls = new WrapPanel();
-        play = ButtonFor(controls, "Reproducir ambos", Play);
+        play = ButtonFor(controls, "Reproducir ambos", Play, true);
         pause = ButtonFor(controls, "Pausar", Pause);
         restart = ButtonFor(controls, "Inicio", delegate { Jump(0); });
         back = ButtonFor(controls, "−1 min", delegate { Jump(Current - 60); });
         forward = ButtonFor(controls, "+1 min", delegate { Jump(Current + 60); });
         black = ButtonFor(controls, "Negro", ToggleBlack);
         ButtonFor(controls, "Cerrar salidas", delegate { Reset("Salidas cerradas."); });
-        root.Children.Add(controls); root.Children.Add(status);
+        transport.Children.Add(controls);
+        status.Foreground = HintColor; status.Margin = new Thickness(0, 6, 0, 0);
+        transport.Children.Add(status);
         Content = new ScrollViewer { Content = root, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         seek.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler(delegate { dragging = true; }));
         seek.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler(delegate {
@@ -144,16 +173,60 @@ sealed class Panel : Window {
     void SelectionChanged(object sender, RoutedEventArgs e) {
         if (clock != null) Reset("Cambió el montaje. Prepare nuevamente las salidas.");
     }
-    static Button ButtonFor(System.Windows.Controls.Panel parent, string title, Action fn) {
-        var b = new Button { Content = title, Padding = new Thickness(10, 6, 10, 6), Margin = new Thickness(0, 6, 8, 4) };
+    static StackPanel Card(StackPanel root, string title) {
+        var body = new StackPanel();
+        body.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.SemiBold,
+            Margin = new Thickness(0, 0, 0, 7) });
+        root.Children.Add(new Border { Background = CardColor, BorderBrush = EdgeColor,
+            BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10),
+            Padding = new Thickness(13, 9, 13, 9), Margin = new Thickness(0, 0, 0, 8), Child = body });
+        return body;
+    }
+    static Button NewButton(string title, bool primary) {
+        var b = new Button { Content = title, Padding = new Thickness(11, 6, 11, 6),
+            Background = primary ? AccentColor : ButtonColor, Foreground = primary ? CanvasColor : TextColor,
+            BorderBrush = primary ? AccentColor : EdgeColor, BorderThickness = new Thickness(1),
+            FontWeight = FontWeights.SemiBold, MinHeight = 32 };
+        var face = new FrameworkElementFactory(typeof(Border), "Face");
+        face.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+        face.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+        face.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+        face.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+        face.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+        var label = new FrameworkElementFactory(typeof(ContentPresenter));
+        label.SetValue(ContentPresenter.ContentProperty, new TemplateBindingExtension(ContentControl.ContentProperty));
+        label.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+        label.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+        face.AppendChild(label);
+        var template = new ControlTemplate(typeof(Button)) { VisualTree = face };
+        var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+        hover.Setters.Add(new Setter(Border.BackgroundProperty, primary ? RGB(151, 232, 244) : HoverColor, "Face"));
+        template.Triggers.Add(hover);
+        var focus = new Trigger { Property = UIElement.IsKeyboardFocusedProperty, Value = true };
+        focus.Setters.Add(new Setter(Border.BorderBrushProperty, Brushes.White, "Face"));
+        template.Triggers.Add(focus);
+        var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+        disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.43, "Face"));
+        template.Triggers.Add(disabled);
+        b.Template = template;
+        return b;
+    }
+    static Button ButtonFor(System.Windows.Controls.Panel parent, string title, Action fn, bool primary = false) {
+        var b = NewButton(title, primary);
+        b.Margin = new Thickness(0, 3, 7, 3);
         b.Click += delegate { fn(); };
         parent.Children.Add(b);
         return b;
     }
     static void AddFile(StackPanel root, string title, TextBox field) {
         root.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold });
-        var row = new DockPanel { Margin = new Thickness(0, 3, 0, 12), LastChildFill = true };
-        var b = new Button { Content = "Elegir MP4…", Padding = new Thickness(8, 3, 8, 3) };
+        var row = new DockPanel { Margin = new Thickness(0, 4, 0, 6), LastChildFill = true };
+        var b = NewButton("Elegir MP4", false);
+        b.Margin = new Thickness(6, 0, 0, 0);
+        field.Background = CanvasColor; field.Foreground = TextColor;
+        field.CaretBrush = AccentColor; field.BorderBrush = EdgeColor;
+        field.Padding = new Thickness(6, 0, 6, 0);
+        field.TextWrapping = TextWrapping.NoWrap;
         DockPanel.SetDock(b, Dock.Right); row.Children.Add(b); row.Children.Add(field);
         field.VerticalContentAlignment = VerticalAlignment.Center;
         field.ToolTip = "Puede arrastrar un archivo MP4 aquí.";
@@ -176,6 +249,7 @@ sealed class Panel : Window {
     static void AddSelect(UniformGrid parent, string title, ComboBox field) {
         var s = new StackPanel { Margin = new Thickness(0, 0, 8, 10) };
         s.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold });
+        field.MinHeight = 30; field.Margin = new Thickness(0, 4, 0, 0);
         s.Children.Add(field); parent.Children.Add(s);
     }
     static string DisplayId(Forms.Screen s) { return s.DeviceName; }
@@ -297,7 +371,11 @@ sealed class Panel : Window {
                 var w = new Output(image, name, preview);
                 if (preview) {
                     w.WindowStartupLocation = WindowStartupLocation.Manual;
-                    w.Left = Left + i * 50 + 40; w.Top = Top + i * 50 + 100;
+                    w.Owner = this;
+                    w.Width = Math.Min(400, (ActualWidth - 54) / 2);
+                    w.Height = 218;
+                    w.Left = Left + 20 + i * (w.Width + 12);
+                    w.Top = Top + 54;
                 }
                 outputs.Add(w);
                 w.Closed += delegate {
@@ -313,7 +391,9 @@ sealed class Panel : Window {
     }
 
     MediaPlayer MakePlayer(MediaClock media, bool main, int revision) {
-        var p = new MediaPlayer { IsMuted = !main || mute.IsChecked == true };
+        // Seek targets still come from the one root clock. Enable frame updates on
+        // both players without resuming playback when the operator seeks in pause.
+        var p = new MediaPlayer { IsMuted = !main || mute.IsChecked == true, ScrubbingEnabled = true };
         p.MediaOpened += delegate {
             if (revision != generation) return;
             if (!p.HasVideo || p.NaturalVideoWidth <= 0 || p.NaturalVideoHeight <= 0 || !p.NaturalDuration.HasTimeSpan) {
