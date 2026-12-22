@@ -1,0 +1,3 @@
+# Próxima investigación Freebuff — 2026-12-22
+Pendiente, después del cierre de Control-de-suscripciones. Objetivo: reproducción de dos videos sincronizados (fondo central y subtítulos laterales), pausa/continuación y desplazamiento conjunto, incluyendo -1 minuto. Priorizar equipos modestos y configuración más sencilla que TouchDesigner.
+Investigar sincronización y corrección de deriva, rendimiento CPU/GPU, guías/cuadrícula de encuadre antes de reproducir, múltiples monitores, recuperación de fallos durante presentación en vivo y componentes gratuitos reutilizables. Revisar estado real y ramas antes de asignar, evitar duplicidades. No constituye implementación ni prueba. No merge ni despliegue.
