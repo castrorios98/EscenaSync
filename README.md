@@ -33,4 +33,6 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 - [ES-001: propuesta visual del panel](docs/ENCARGO-ES-001-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
 
-- [Revisión ES-001](docs/REVISION-ES-001-20261224.md): candidata visual 361b6c4 contrastada; aprobación del propietario pendiente, sin implementación.
+- [Revisión ES-001](docs/REVISION-ES-001-20261224.md): candidata visual 361b6c4 contrastada; ES-001B aprobada, sin implementación aún.
+
+- [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); encargo entregado, resultado pendiente.
