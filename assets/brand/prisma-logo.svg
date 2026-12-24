@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="prism-logo" viewBox="0 0 1024 1024" aria-hidden="true">
+  <defs>
+    <linearGradient id="prisma-left-rim" gradientUnits="userSpaceOnUse" x1="295" y1="350" x2="492" y2="600">
+      <stop stop-color="#d1f9ff"/>
+      <stop offset=".36" stop-color="#8edcf4"/>
+      <stop offset=".72" stop-color="#68afe9"/>
+      <stop offset="1" stop-color="#7686e1"/>
+    </linearGradient>
+    <linearGradient id="prisma-left-glass" gradientUnits="userSpaceOnUse" x1="512" y1="84" x2="420" y2="650">
+      <stop stop-color="#d0fbfa"/>
+      <stop offset=".30" stop-color="#b4eeeb"/>
+      <stop offset=".57" stop-color="#79c4d6"/>
+      <stop offset=".85" stop-color="#578dc7"/>
+      <stop offset="1" stop-color="#667ed2"/>
+    </linearGradient>
+    <linearGradient id="prisma-right-rim" gradientUnits="userSpaceOnUse" x1="605" y1="280" x2="729" y2="715">
+      <stop stop-color="#b9f7ff"/>
+      <stop offset=".4" stop-color="#8fd5f6"/>
+      <stop offset=".72" stop-color="#c1ccfa"/>
+      <stop offset="1" stop-color="#f1dfff"/>
+    </linearGradient>
+    <linearGradient id="prisma-right-glass" gradientUnits="userSpaceOnUse" x1="512" y1="84" x2="618" y2="669">
+      <stop stop-color="#cdfffa"/>
+      <stop offset=".36" stop-color="#9de6eb"/>
+      <stop offset=".61" stop-color="#76c6ee"/>
+      <stop offset=".84" stop-color="#aaaff5"/>
+      <stop offset="1" stop-color="#c6b1f6"/>
+    </linearGradient>
+    <linearGradient id="prisma-bottom-left" gradientUnits="userSpaceOnUse" x1="126" y1="752" x2="512" y2="938">
+      <stop stop-color="#c6f6ff"/>
+      <stop offset=".42" stop-color="#91c4f3"/>
+      <stop offset="1" stop-color="#b5bffb"/>
+    </linearGradient>
+    <linearGradient id="prisma-bottom-mid-left" gradientUnits="userSpaceOnUse" x1="512" y1="590" x2="453" y2="938">
+      <stop stop-color="#586fda"/>
+      <stop offset=".62" stop-color="#7789ee"/>
+      <stop offset="1" stop-color="#a6adf7"/>
+    </linearGradient>
+    <linearGradient id="prisma-bottom-mid-right" gradientUnits="userSpaceOnUse" x1="512" y1="590" x2="590" y2="938">
+      <stop stop-color="#777ce9"/>
+      <stop offset=".6" stop-color="#a77bf3"/>
+      <stop offset="1" stop-color="#c7a8fa"/>
+    </linearGradient>
+    <linearGradient id="prisma-bottom-right" gradientUnits="userSpaceOnUse" x1="646" y1="688" x2="712" y2="870">
+      <stop stop-color="#ae80f3"/>
+      <stop offset=".58" stop-color="#c7a3f6"/>
+      <stop offset="1" stop-color="#ecd6fc"/>
+    </linearGradient>
+    <linearGradient id="prisma-edge-light" gradientUnits="userSpaceOnUse" x1="512" y1="84" x2="512" y2="938">
+      <stop stop-color="#e1ffff"/>
+      <stop offset=".55" stop-color="#dce6fb"/>
+      <stop offset="1" stop-color="#ecd9ff"/>
+    </linearGradient>
+    <linearGradient id="prisma-left-reflection" gradientUnits="userSpaceOnUse" x1="126" y1="752" x2="282" y2="662">
+      <stop stop-color="#c6efff" stop-opacity=".8"/>
+      <stop offset=".6" stop-color="#b8e8fc" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#b8e8fc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Silueta de soporte: evita juntas oscuras de antialiasing entre las facetas. -->
+  <path d="M512 84 898 752 512 938 126 752Z" fill="url(#prisma-right-glass)"/>
+  <!-- Ocho facetas trazadas sobre la referencia del propietario. -->
+  <path d="M512 84 126 752 314 670Z" fill="url(#prisma-left-rim)"/>
+  <path d="M512 84 126 752 314 670Z" fill="url(#prisma-left-reflection)"/>
+  <path d="M512 84 314 670 512 589Z" fill="url(#prisma-left-glass)"/>
+  <path d="M512 84 512 589 710 670Z" fill="url(#prisma-right-glass)"/>
+  <path d="M512 84 710 670 898 752Z" fill="url(#prisma-right-rim)"/>
+  <path d="M126 752 314 670 512 938Z" fill="url(#prisma-bottom-left)"/>
+  <path d="M314 670 512 589 512 938Z" fill="url(#prisma-bottom-mid-left)"/>
+  <path d="M512 589 710 670 512 938Z" fill="url(#prisma-bottom-mid-right)"/>
+  <path d="M710 670 898 752 512 938Z" fill="url(#prisma-bottom-right)"/>
+  <!-- Reflejos de arista: no constituyen un marco ni un efecto glow. -->
+  <path d="M512 84 898 752 512 938 126 752Z" fill="none" stroke="url(#prisma-edge-light)" stroke-width="2" stroke-linejoin="round" opacity=".83"/>
+  <path d="M512 84V589L126 752M512 589 898 752" fill="none" stroke="url(#prisma-edge-light)" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt" opacity=".74"/>
+</svg>
