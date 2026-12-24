@@ -1,0 +1,5 @@
+﻿label,samples,gpu_avg_pct,gpu_max_pct,gpu_min_pct
+nueva_ui_pausa_negro_previews,6,1.24,1.91,0.00
+nueva_ui_reproduciendo_previews,8,9.72,10.69,6.94
+base02_pausa_negro_previews,6,2.97,3.18,2.80
+base02_reproduciendo_previews,8,5.63,7.31,3.66

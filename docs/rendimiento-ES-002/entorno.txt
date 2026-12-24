@@ -1,0 +1,30 @@
+Entorno de la comparación ES-002 (24 dic 2026)
+=============================================
+
+Equipo / sistema
+- Host: Windows 11 Pro, versión 10.0.26300 (BuildNumber 26300)
+- CPU: AMD Ryzen 5 5600GT with Radeon Graphics, 6 núcleos físicos / 12 lógicos
+- GPU: Radeon RX550/550 Series y AMD Radeon(TM) Graphics, driver 31.0.21923.11000
+- Pantalla: 1920 × 1080, escala de Windows 96 ppp (100 %). No se cambió la escala ni la configuración de pantallas.
+- Compilador: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe (.NET Framework 4.x / WPF local, sin instalar nada)
+
+Procesos y condiciones
+- Kilo (kilo.exe, PID 15788) permaneció abierto durante todas las mediciones. Al cierre de las pruebas: WS 1046.2 MB, privada 1743.4 MB. No se cerró ni se modificó.
+- No hubo ensayo pesado ni prolongado; solo muestras cortas de 10 s (RAM/CPU) y 6–8 s (GPU) por estado, con los clips ficticios locales y ventanas de ensayo visibles.
+- No se usaron videos reales de la iglesia. Los clips están en %TEMP%\es002\clips (fuera del repositorio):
+  - fondo_100.mp4: 480×270, 10 fps, H.264 (h264_mf, 700 kb/s), AAC 64 kb/s (tono 330 Hz), 100 s.
+  - subtitulos_30.mp4: 480×270, 10 fps, H.264 (h264_mf, 700 kb/s), AAC 64 kb/s (tono 880 Hz), 30 s.
+  - Ambos con contador y franjas visibles por cuadro, generados localmente con ffmpeg.
+- Configuración de montaje usada en ambos programas: fondo_100.mp4, subtitulos_30.mp4, centro \\.\DISPLAY1, lateral1 vacío, lateral2 vacío, silencio=false (C:\Users\jotam\AppData\Local\EscenaSync\montaje.xml, creada por Guardar durante las pruebas y borrada al terminar).
+
+Comparación
+- Base 0.2: EscenaSync.cs extraído de 8fbd9d53b3d6cbe658264089f6c80a259ba17ee1, compilado aparte a es002-tmp\base02\EscenaSyncBase02.exe. Ventana principal 870×720 DIP (856×713 px exteriores); tras «Ensayo en ventanas» abre dos ventanas de ensayo de 400×218 DIP.
+- Nueva interfaz ES-002: bin\EscenaSync.exe compilado con csc local desde EscenaSync.cs + EscenaSync.Theme.cs + EscenaSync.UI.cs y el recurso PrismaLogo.png. Ventana principal redimensionada a 1280×719 px exteriores (1278×717 cliente) para activar el modo compacto; en Operación muestra dos vistas previas internas de 100 px de alto y dos ventanas de ensayo para Fondos y Subtítulos.
+- Estados medidos en ambos: (1) en pausa, listo, con salidas de ensayo en negro y vistas previas visibles; (2) reproduciendo, con salidas de ensayo reveladas y vistas previas visibles.
+
+Método
+- RAM: PrivateMemorySize64 y WorkingSet64 del proceso, 10 muestras a 1 s (medida-ram-cpu.ps1).
+- CPU: delta de TotalProcessorTime en 10 s de pared; cpu_cores_used = segundos de CPU / segundos de pared (1.0 = un núcleo lógico lleno; 12 núcleos lógicos disponibles).
+- GPU: contador de Windows \GPU Engine(*)\Utilization Percentage, suma de instancias cuyo nombre contiene pid_<PID>; 6–8 muestras a 1 s (medida-gpu.ps1). Es porcentaje de utilización de motores GPU, no VRAM dedicada; puede variar por el escritorio y otras aplicaciones.
+- Respuesta: sonda UIA (sonda-uia.ps1) que invoca botones por UI Automation y consulta el texto del reloj; los tiempos incluyen el coste de la propia automatización y la resolución de 1 s del texto. Es una medida comparativa aproximada, no un benchmark de fotogramas.
+- Cada estado se midió una vez, sin promediar varias corridas.

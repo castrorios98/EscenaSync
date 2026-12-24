@@ -1,0 +1,3 @@
+﻿label,play_first_advance_ms,play_ok,wall_s,media_advance_s,samples,stall_samples,max_clock_step_s,jump_plus1min_ms,clock_after_jump_s,restart_ms,clock_after_restart_s,pause_ok,total_probe_ms
+nueva_ui,1134,True,9.10,9.00,25,15,1,163,71,151,0,True,1422
+base02,1080,True,6.78,7.00,25,17,1,45,68,42,0,True,1148

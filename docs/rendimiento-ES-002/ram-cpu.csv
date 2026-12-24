@@ -1,0 +1,5 @@
+﻿label,wall_s,logical_cores,sample_count,priv_min_mb,priv_max_mb,priv_avg_mb,ws_min_mb,ws_max_mb,ws_avg_mb,cpu_seconds,cpu_cores_used,gpu_avg_pct,gpu_max_pct
+nueva_ui_pausa_negro_previews,10.0,12,10,160.1,160.2,160.15,158.2,158.3,158.25,0.578,0.058,N/A,N/A
+nueva_ui_reproduciendo_previews,10.0,12,10,161.4,161.9,161.70,159.3,159.4,159.34,1.344,0.134,N/A,N/A
+base02_pausa_negro_previews,10.0,12,10,141.6,141.7,141.66,142.1,142.4,142.24,0.844,0.084,N/A,N/A
+base02_reproduciendo_previews,10.0,12,10,146.9,147.0,146.97,145.0,145.0,145.00,0.953,0.095,N/A,N/A
