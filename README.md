@@ -41,7 +41,7 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 - [ES-003: entrega publicada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/e442ab523d8e1d9b352e33d521a4cc333834733d/docs/ENTREGA-ES-003-20261224.md), candidata sin fusión: estados corregidos, 8/8 saltos estables en clips sintéticos cortos, configuración de ensayo aislada y arnés de 45 min preparado (solo probado 25 s). Freebuff cerrado por hoy; pendientes ensayo largo, salida de ensayo sin marco, audio, GPU, DPI, proyectores y regresiones. [Cierre y revisión](https://github.com/castrorios98/Prisma-Escena-Sync/blob/c7be4035a9961945d5e953bafd9598eb1e6189b4/docs/ENCARGO-ES-002-20261224.md#cierre-es-003--freebuff--24-dic-2026-1228-cr).
 
-- [ES-004: encargo a Kilo](https://github.com/castrorios98/Prisma-Escena-Sync/blob/3c2db1b87aaa29bbea32c8478d3c6331e79ac251/docs/ENCARGO-ES-004-20261224.md): salidas de ensayo sin marco, regresiones pendientes, robustez del arnés largo (solo ensayo corto ahora), propuesta visual de calibración #2. Base ES-003, sin fusión ni instalación. Entrega pendiente.
+- [ES-004: entrega de Kilo revisada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/df51c96910a6f239d2e25d7ed1261784e8f0320d/docs/ENCARGO-ES-004-20261224.md): rama kilo/es-004-salidas-limpias @ e84f386, sin fusión. Ventanas sin marco, 5/5 saltos breves, maqueta #2 pendiente de aprobación. Ensayo largo aún no listo: resolver ffprobe, final natural e identidad de binario/evidencia; regresiones y validación física pendientes. [Informe](https://github.com/castrorios98/Prisma-Escena-Sync/blob/e84f386e5f0b2b70da2837b7e073d6477aa7a893/docs/ENTREGA-ES-004-20261224.md).
 
 ### Duración de las presentaciones
 
