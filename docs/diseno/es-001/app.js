@@ -249,6 +249,37 @@
         ]
       }
     };
+    var PV = {
+      "sin-archivos": {
+        screen: "empty", tone: "muted",
+        note: "Cargue los videos en Preparación para ver las vistas previas locales.",
+        emptyTitle: "Sin archivo", emptyText: "Cargue un MP4 en Preparación",
+        bgChip: ["Sin archivo", ""], subChip: ["Sin archivo", ""]
+      },
+      "preparado": {
+        screen: "", tone: "muted", note: "",
+        bgChip: ["Preparado", "aqua"], subChip: ["Preparado", "aqua"]
+      },
+      "reproduciendo": {
+        screen: "", tone: "muted", note: "",
+        bgChip: ["Reproduciendo", "aqua"], subChip: ["Reproduciendo", "aqua"]
+      },
+      "pausado": {
+        screen: "", tone: "muted", note: "",
+        bgChip: ["En pausa", "amber"], subChip: ["En pausa", "amber"]
+      },
+      "negro": {
+        screen: "oculta", tone: "amber",
+        note: "SALIDAS FÍSICAS EN NEGRO · ocultas en los proyectores. Las vistas previas locales siguen visibles para el operador.",
+        bgChip: ["Solo vista previa", "amber"], subChip: ["Solo vista previa", "amber"]
+      },
+      "error": {
+        screen: "error", tone: "red",
+        note: "Salidas cerradas por desconexión · sin vista previa disponible.",
+        emptyTitle: "Salidas cerradas", emptyText: "Revise la conexión y vuelva a Preparar",
+        bgChip: ["Sin señal", "red"], subChip: ["Sin señal", "red"]
+      }
+    };
     var o = O[state] || O.reproduciendo;
     document.body.className = o.body + (params.get("demo") === "1" ? " demo" : "");
     pill($("op-pill"), o.pillTone, o.pillLabel);
@@ -276,6 +307,20 @@
     });
     setDisabled(["btn-restart", "btn-back", "btn-play", "btn-forward", "btn-black", "btn-stop"], !o.ready);
     $("prog").style.opacity = o.ready ? "1" : ".45";
+    var pv = PV[state] || PV.reproduciendo;
+    ["bg", "sub"].forEach(function (k) {
+      $("pv-screen-" + k).className = "preview-screen pv-" + k + (pv.screen ? " " + pv.screen : "");
+      if (pv.emptyTitle) {
+        var box = $("pv-empty-" + k);
+        box.querySelector("strong").textContent = pv.emptyTitle;
+        box.querySelector("small").textContent = pv.emptyText;
+      }
+    });
+    chip($("pv-chip-bg"), pv.bgChip[1], pv.bgChip[0]);
+    chip($("pv-chip-sub"), pv.subChip[1], pv.subChip[0]);
+    var note = $("preview-note");
+    note.className = "preview-note" + (pv.note ? " show " + pv.tone : "");
+    note.textContent = pv.note;
   }
 
   markDemo();

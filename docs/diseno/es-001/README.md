@@ -1,6 +1,14 @@
 # ES-001 · Maqueta visual del panel de Prisma Escena Sync
 
-Propuesta de diseño para revisión de Andrés. Es una maqueta local en HTML/CSS/SVG liviana, sin frameworks, sin fuentes externas ni servicios. **No es el runtime del programa** ni se integró en WPF en esta entrega. `EscenaSync.cs` y el motor de reproducción no se modificaron.
+Propuesta de diseño para revisión de Andrés, actualizada con los ajustes aprobados ES-001B: dos vistas previas en Operación en vivo y el isotipo oficial de Prisma. Es una maqueta local en HTML/CSS/SVG liviana, sin frameworks, sin fuentes externas ni servicios. **No es el runtime del programa** ni se integró en WPF en esta entrega. `EscenaSync.cs` y el motor de reproducción no se modificaron.
+
+## Ajustes ES-001B
+
+- **Logo oficial:** `assets/prisma-logo.svg` es una copia exacta del archivo de `dot/prototipo-windows` (`assets/brand/prisma-logo.svg`, blob `5d9f713d52129418917a99a69286888791471e0d`). No se editó el SVG: se muestra con `<img>` para conservar geometría, facetas, colores, proporciones y transparencia. El nombre visible sigue siendo Prisma / EscenaSync.
+- **Vistas previas en Operación:** dos tarjetas etiquetadas **Fondos (centro)** y **Subtítulos (laterales 1 y 2)**. Son la vista local del contenido del reproductor; no confirman lo que muestran los proyectores. En la maqueta los fotogramas son ficticios y están rotulados como tales.
+- **Negro activo:** las vistas previas siguen visibles para el operador, con aviso ámbar «SALIDAS FÍSICAS EN NEGRO», etiqueta «SALIDA OCULTA» en cada vista y chip «Solo vista previa». Las salidas inferiores indican «En negro · reproduciendo».
+- **Sin decodificadores nuevos:** en WPF las dos vistas previas reutilizarán los dos reproductores, los dos dibujos y el reloj existentes; no se añade un tercer reproductor ni una segunda decodificación. Ver `PLAN-WPF-ES-001.md`.
+- **Estados derivados de evidencia real:** en la propuesta los chips son representación visual; en WPF se calcularán con el estado real de los reproductores, las ventanas de salida, la topología y las banderas independientes de reproducción y Negro. El contador del reloj no demuestra un fotograma presentado en el proyector.
 
 ## Cómo abrirla
 
@@ -11,7 +19,7 @@ Propuesta de diseño para revisión de Andrés. Es una maqueta local en HTML/CSS
 
 ## Identidad visual
 
-- **Marca propia:** prisma con un haz cálido de entrada y tres haces de salida (centro + dos laterales). Wordmark «PRISMA / EscenaSync».
+- **Marca propia:** isotipo oficial de Prisma (`assets/prisma-logo.svg`, blob `5d9f713…`) y wordmark «PRISMA / EscenaSync». No se usa «Cristal Vivo».
 - **Paleta:** tinta azul-negro `#0A0E13`, superficies `#121A23`/`#17212C`, texto marfil `#F4F1E8`, aqua de señal `#61E0C7`, ámbar de aviso `#F2B65E`, rojo de error/negro `#FF6F62`, violeta para subtítulos `#B3A6FF`.
 - **Tipografía:** Bahnschrift para títulos y marca (presente en Windows 10/11), Segoe UI para texto, Cascadia Mono/Consolas para contador y metadatos. Sin fuentes descargadas.
 - **Jerarquía:** dos modos visibles en la cabecera; en Preparación, pasos 01 Videos, 02 Pantallas y pie Prueba/Guardar/Preparar; en Operación, una sola zona de transporte con el contador como foco principal.
@@ -36,6 +44,7 @@ Propuesta de diseño para revisión de Andrés. Es una maqueta local en HTML/CSS
 
 | Control | Comportamiento previsto | Equivale en la 0.2 |
 |---|---|---|
+| Vistas previas | Fondos (centro) y Subtítulos (laterales 1 y 2); contenido local del reproductor, no confirmación de proyectores | No existían en la 0.2 |
 | Contador «Tiempo común» | Muestra el tiempo del reloj compartido en HH:MM:SS con las horas atenuadas para leer 01:15 de un vistazo | Texto `position` |
 | Barra de avance | Arrastrar mueve ambos videos; el valor se actualiza al soltar | `Slider seek` |
 | Reproducir / Pausar | Un botón grande alterna ambos videos | Botones separados Reproducir ambos / Pausar |
@@ -53,7 +62,7 @@ La app no tiene tercer reproductor: Centro muestra fondos y Lateral 1/Lateral 2 
 - **Preparados:** ambos videos listos, tiempo 00:00, salidas en negro.
 - **Reproduciendo:** tiempo 01:15, salidas activas.
 - **Pausados:** tiempo 01:15, aviso de salto sincronizado disponible.
-- **Negro activo:** salidas ocultas mientras la reproducción continúa (estado extra).
+- **Negro activo:** salidas físicas ocultas mientras la reproducción continúa; las vistas previas locales siguen visibles con aviso claro (estado extra). Negro y pausa son banderas independientes y pueden combinarse.
 - **Error / desconexión:** alerta persistente, salidas cerradas, controles bloqueados y retorno a Preparación.
 - En Preparación también se muestran **error de archivo**, **salida desconectada** y **sin archivos**.
 
@@ -70,7 +79,7 @@ La app no tiene tercer reproductor: Centro muestra fondos y Lateral 1/Lateral 2 
 El diseño se define en DIP, igual que WPF:
 
 - **100 % (1440×900):** vista de escritorio de referencia. Capturas `capturas/preparacion-100.png` y `capturas/operacion-100.png`.
-- **150 % (1920×1080 físicos → 1280×720 DIP):** se compactan cabecera, márgenes, tipografía de apoyo y relleno de tarjetas. Operación mantiene el contador y todos los controles visibles sin desplazamiento; Preparación muestra las tres salidas, la escuadra deshabilitada y las acciones del pie en una sola pantalla. Capturas `capturas/preparacion-150.png` y `capturas/operacion-150.png`.
+- **150 % (1920×1080 físicos → 1280×720 DIP):** se compactan cabecera, márgenes, tipografía de apoyo y relleno de tarjetas. Operación mantiene las dos vistas previas, el contador y todos los controles visibles sin desplazamiento; Preparación muestra las tres salidas, la escuadra deshabilitada y las acciones del pie en una sola pantalla. Capturas `capturas/preparacion-150.png` y `capturas/operacion-150.png`.
 - El manifiesto actual ya declara `PerMonitorV2`; el plan WPF conserva esa configuración y evita tamaños fijos en píxeles físicos.
 
 En WPF conviene fijar una ventana inicial de 1360×860 DIP (mínimo 1180×700 DIP) y aplicar la variante compacta por debajo de 1320 DIP de ancho o 780 DIP de alto. El operador puede maximizar en su monitor principal sin que el panel tape las salidas.
@@ -80,4 +89,5 @@ En WPF conviene fijar una ventana inicial de 1360×860 DIP (mínimo 1180×700 DI
 - Solo propuesta visual y documentación; **sin implementación WPF**, sin compilación y sin tocar el motor.
 - La escuadra de calibración pertenece al issue #2 y se representa como acceso deshabilitado. No se simula que funcione.
 - Los estados «limpiar selección» y transiciones de WPF se describen en `PLAN-WPF-ES-001.md`; no son comportamiento ya implementado.
+- Las vistas previas de la maqueta son ilustraciones ficticias, no video real ni una medición de rendimiento. El coste de render adicional en WPF deberá medirse con hardware real.
 - La siguiente prueba real, después de implementar y aprobar el diseño, debe repetir el salto 01:15→00:15 con ambos videos pausados y confirmar que no se reanuda la reproducción.

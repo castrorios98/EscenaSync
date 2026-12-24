@@ -10,15 +10,7 @@
 <div class="app">
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Prisma Escena Sync, volver a la lámina ES-001">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M19 7 L32 29 H6 Z" fill="#182736" stroke="#61e0c7" stroke-width="1.4"/>
-          <path d="M2 20 H13" stroke="#f2b65e" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M23.5 20 H38" stroke="#61e0c7" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M25 16.2 L36 11.5" stroke="#a9f5e7" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M25 23.8 L36 28.5" stroke="#b3a6ff" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </span>
+      <img class="brand-logo" src="assets/prisma-logo.svg" alt="" width="46" height="46">
       <span class="brand-copy">
         <span class="brand-kicker">PRISMA</span>
         <span class="brand-name">Escena<em>Sync</em></span>
@@ -54,7 +46,48 @@
       <a class="btn band-action" id="band-action" href="preparacion.html?estado=sin-archivos">Ir a Preparación</a>
     </section>
 
-    <section class="transport" aria-labelledby="h-transport">
+    <div class="op-stage">
+      <aside class="previews" aria-labelledby="h-previews">
+        <div class="previews-head">
+          <div>
+            <div class="tr-label" id="h-previews">VISTAS PREVIAS</div>
+            <div class="previews-sub">Vista local del reproductor; no confirma lo que muestran los proyectores.</div>
+          </div>
+          <span class="chip violet">Solo operador</span>
+        </div>
+        <div class="preview-note" id="preview-note" role="status"></div>
+        <article class="preview-card" id="pv-card-bg">
+          <div class="preview-screen pv-bg" id="pv-screen-bg" aria-label="Vista previa ficticia del video de fondos">
+            <div class="pv-art bg-art" aria-hidden="true"><span class="pv-beam"></span><span class="pv-floor"></span></div>
+            <span class="pv-tag">Fondos · centro</span>
+            <span class="pv-flag" id="pv-flag-bg">SALIDA OCULTA</span>
+            <span class="pv-ficticio">Contenido ficticio</span>
+            <div class="pv-scene-text" aria-hidden="true"><span>ESCENA 01</span></div>
+            <div class="pv-empty" id="pv-empty-bg"><strong>Sin archivo</strong><small>Cargue un MP4 en Preparación</small></div>
+          </div>
+          <div class="preview-foot">
+            <strong>Fondos (centro)</strong>
+            <span class="chip aqua" id="pv-chip-bg">Reproduciendo</span>
+            <small>Un reproductor · pantalla central</small>
+          </div>
+        </article>
+        <article class="preview-card" id="pv-card-sub">
+          <div class="preview-screen pv-sub" id="pv-screen-sub" aria-label="Vista previa ficticia del video de subtítulos">
+            <div class="pv-art sub-art" aria-hidden="true"><span class="sub-line">TEXTO DE EJEMPLO</span><span class="sub-bar"></span><span class="sub-line small">LATERALES 1 Y 2</span></div>
+            <span class="pv-tag sub">Subtítulos · laterales 1 y 2</span>
+            <span class="pv-flag" id="pv-flag-sub">SALIDA OCULTA</span>
+            <span class="pv-ficticio">Contenido ficticio</span>
+            <div class="pv-empty" id="pv-empty-sub"><strong>Sin archivo</strong><small>Cargue un MP4 en Preparación</small></div>
+          </div>
+          <div class="preview-foot">
+            <strong>Subtítulos (laterales 1 y 2)</strong>
+            <span class="chip aqua" id="pv-chip-sub">Reproduciendo</span>
+            <small>Un reproductor · misma señal en ambos laterales</small>
+          </div>
+        </article>
+      </aside>
+
+      <section class="transport" aria-labelledby="h-transport">
       <div class="tr-head">
         <div>
           <div class="tr-label" id="h-transport">TIEMPO COMÚN</div>
@@ -110,6 +143,8 @@
       </div>
       <div class="tr-hint"><kbd>Esc</kbd> detiene las salidas<span class="dot-sep">·</span>Negro y pausa son controles separados<span class="dot-sep">·</span>Arrastre la barra para saltar</div>
     </section>
+
+    </div>
 
     <section class="op-outputs" aria-label="Estado de las salidas">
       <div class="op-out" id="out-center">

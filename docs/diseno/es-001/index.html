@@ -9,15 +9,7 @@
 <body class="sheet-page">
 <header class="sheet-nav">
   <a class="brand" href="index.html">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M19 7 L32 29 H6 Z" fill="#182736" stroke="#61e0c7" stroke-width="1.4"/>
-        <path d="M2 20 H13" stroke="#f2b65e" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M23.5 20 H38" stroke="#61e0c7" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M25 16.2 L36 11.5" stroke="#a9f5e7" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M25 23.8 L36 28.5" stroke="#b3a6ff" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    </span>
+    <img class="brand-logo" src="assets/prisma-logo.svg" alt="" width="44" height="44">
     <span class="brand-copy"><span class="brand-kicker">PRISMA</span><span class="brand-name">Escena<em>Sync</em></span></span>
   </a>
   <nav class="sheet-nav-links" aria-label="Vistas de la maqueta">
@@ -31,17 +23,18 @@
 <main class="sheet">
   <section class="sheet-hero">
     <div>
-      <span class="chip aqua">ES-001 · Propuesta visual</span>
+      <span class="chip aqua">ES-001B · Ajustes visuales</span>
       <h1>Una consola de escena,<br><span>no un formulario.</span></h1>
-      <p class="sheet-lead">Rediseño visual del panel de Prisma Escena Sync. Mantiene el motor y el flujo de la 0.2: dos videos, un solo reloj, un solo audio y el mismo video de subtítulos en ambos laterales. Maqueta local para aprobación; no modifica código funcional ni reemplaza la app.</p>
+      <p class="sheet-lead">Rediseño visual del panel de Prisma Escena Sync con los dos ajustes aprobados: vistas previas de Fondos (centro) y Subtítulos (laterales 1 y 2) en Operación en vivo, y el isotipo oficial de Prisma. Mantiene el estilo aprobado, el motor y el flujo de la 0.2: dos videos, un solo reloj, un solo audio y el mismo video de subtítulos en ambos laterales.</p>
       <div class="sheet-meta">
-        Base <strong>dot/prototipo-windows</strong> · <strong>7fb7aec</strong> → HEAD verificado <strong>638d570</strong><br>
-        Rama <strong>freebuff/es-001-diseno-panel</strong> · Sin fusión · Datos ficticios · 1440×900 DIP
+        Base <strong>freebuff/es-001-diseno-panel</strong> · <strong>361b6c4</strong> · Revisión en <strong>dot/prototipo-windows</strong><br>
+        Rama <strong>freebuff/es-001b-ajustes-visuales</strong> · Sin fusión · Datos ficticios · 1440×900 DIP<br>
+        Logo oficial: blob <strong>5d9f713</strong> · SVG copiado sin cambios
       </div>
     </div>
     <div class="sheet-badge">
-      <span class="pill amber"><i class="dot"></i>Para aprobación visual de Andrés</span>
-      <small>No implementada en WPF todavía</small>
+      <span class="pill amber"><i class="dot"></i>ES-001B · Para comprobar los dos ajustes</span>
+      <small>Sin implementar en WPF todavía</small>
     </div>
   </section>
 
@@ -59,7 +52,7 @@
       <a class="plate" href="operacion.html">
         <img src="capturas/operacion-100.png" alt="Vista de Operación en vivo: contador común 01:15, barra de avance, botones −1 min, Pausar, +1 min, Negro y Detener salidas, con estado de las tres salidas.">
         <span class="plate-copy">
-          <span><strong>Operación en vivo</strong><small>Contador · barra · reproducir/pausar · ±1 min · Negro · detener</small></span>
+          <span><strong>Operación en vivo</strong><small>Dos vistas previas · contador · barra · controles grandes · Negro · detener</small></span>
           <span class="go">Abrir vista →</span>
         </span>
       </a>
@@ -94,6 +87,11 @@
         <span class="swatch">ERROR</span>
         <strong>Error / desconexión</strong>
         <small>Alerta persistente, salidas cerradas y retorno a Preparación.</small>
+      </a>
+      <a class="state-card amber" href="operacion.html?estado=negro&demo=1">
+        <span class="swatch">NEGRO</span>
+        <strong>Negro activo</strong>
+        <small>Salidas físicas ocultas; las vistas previas locales siguen visibles para el operador.</small>
       </a>
     </div>
   </section>
@@ -151,16 +149,16 @@
         <small>Separación visual/motor, plantillas ligeras, estados y verificación del salto 01:15→00:15 en pausa.</small>
         <span>PLAN-WPF-ES-001.md</span>
       </a>
-      <a class="doc-link" href="../../ENTREGA-ES-001-20261224.md">
-        <strong>Entrega y verificación</strong>
-        <small>Motor intacto, archivos añadidos, rama, SHA remoto y siguiente paso de aprobación.</small>
-        <span>docs/ENTREGA-ES-001-20261224.md</span>
+      <a class="doc-link" href="../../ENTREGA-ES-001B-20261224.md">
+        <strong>Entrega ES-001B y verificación</strong>
+        <small>Logo oficial, vistas previas, motor intacto, rama, SHA remoto y siguiente paso.</small>
+        <span>docs/ENTREGA-ES-001B-20261224.md</span>
       </a>
     </div>
   </section>
 
   <div class="sheet-note">
-    <strong>Alcance:</strong> esta entrega es solo visual y documental. No cambia <code>EscenaSync.cs</code>, el reloj compartido ni la reproducción. La escuadra de calibración (issue #2) aparece como acceso deshabilitado y rotulado «lote aparte»; no simula funcionar. No se usaron videos reales ni se tocaron pantallas, dependencias, <code>main</code> ni despliegues.
+    <strong>Ajustes ES-001B:</strong> las dos vistas previas de Operación son del contenido local del reproductor; no confirman lo que muestran los proyectores. En WPF se ligarán a los dos reproductores y al reloj existentes, sin decodificadores adicionales. El logo es el SVG oficial <code>assets/prisma-logo.svg</code>, blob <code>5d9f713d52129418917a99a69286888791471e0d</code>, copiado íntegro sin cambiar geometría, facetas, colores ni transparencia. No se modifica <code>EscenaSync.cs</code> ni se implementa WPF en esta entrega. La escuadra de calibración (issue #2) sigue deshabilitada y en lote aparte.
   </div>
 </main>
 </body>

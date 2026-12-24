@@ -33,3 +33,4 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 - [ES-001: propuesta visual del panel](docs/ENCARGO-ES-001-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
 - [Entrega ES-001 para aprobación visual](docs/ENTREGA-ES-001-20261224.md) · [maqueta local](docs/diseno/es-001/index.html) · [plan WPF](docs/diseno/es-001/PLAN-WPF-ES-001.md). Solo diseño y documentación; motor sin cambios; rama `freebuff/es-001-diseno-panel`.
+- [Entrega ES-001B: vistas previas en Operación y logo oficial](docs/ENTREGA-ES-001B-20261224.md). Ajustes aprobados sobre la maqueta; rama `freebuff/es-001b-ajustes-visuales`; sin implementar WPF ni tocar el motor.
