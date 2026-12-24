@@ -39,7 +39,7 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 - [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); [entrega publicada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/39fff57052a5f3e6b7ca3c6c0750b8d028c5ade2/docs/ENTREGA-ES-002-20261224.md) en rama independiente; previews y salto en pausa verificados en capturas de ensayo. Pendientes ensayo de 40+ min, latencia de cuadro, salidas físicas, audio y DPI reales.
 
-- [ES-003: estabilidad de presentación larga](docs/ENCARGO-ES-002-20261224.md#es-003--último-encargo-entregado-a-andrés-para-freebuff-24-dic-1057-cr): último encargo del lote; ejecución pendiente.
+- [ES-003: entrega publicada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/e442ab523d8e1d9b352e33d521a4cc333834733d/docs/ENTREGA-ES-003-20261224.md), candidata sin fusión: estados corregidos, 8/8 saltos estables en clips sintéticos cortos, configuración de ensayo aislada y arnés de 45 min preparado (solo probado 25 s). Freebuff cerrado por hoy; pendientes ensayo largo, salida de ensayo sin marco, audio, GPU, DPI, proyectores y regresiones. [Cierre y revisión](https://github.com/castrorios98/Prisma-Escena-Sync/blob/631a013859d4e3bae021b06ef63f7ff11e00122a/docs/ENCARGO-ES-002-20261224.md#cierre-es-003--freebuff--24-dic-2026-1228-cr).
 
 ### Duración de las presentaciones
 
