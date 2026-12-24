@@ -36,3 +36,7 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 - [Revisión ES-001](docs/REVISION-ES-001-20261224.md): candidata visual 361b6c4 contrastada; ES-001B aprobada, sin implementación aún.
 
 - [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); encargo entregado, resultado pendiente.
+
+### Duración de las presentaciones
+
+Requisito del propietario: reproducir dos videos de **40 minutos o más** de principio a fin sin perder sincronía, sin límite artificial de duración. Clips breves solo para regresiones; realizar ensayo prolongado antes de uso en vivo. Véase [criterio de ES-002](docs/ENCARGO-ES-002-20261224.md#requisito-adicional-confirmado-por-andrés-24-dic-1040-cr). Pendiente de validación física.
