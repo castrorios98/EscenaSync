@@ -15,7 +15,7 @@ Procesos y condiciones
   - fondo_100.mp4: 480×270, 10 fps, H.264 (h264_mf, 700 kb/s), AAC 64 kb/s (tono 330 Hz), 100 s.
   - subtitulos_30.mp4: 480×270, 10 fps, H.264 (h264_mf, 700 kb/s), AAC 64 kb/s (tono 880 Hz), 30 s.
   - Ambos con contador y franjas visibles por cuadro, generados localmente con ffmpeg.
-- Configuración de montaje usada en ambos programas: fondo_100.mp4, subtitulos_30.mp4, centro \\.\DISPLAY1, lateral1 vacío, lateral2 vacío, silencio=false (C:\Users\jotam\AppData\Local\EscenaSync\montaje.xml, creada por Guardar durante las pruebas y borrada al terminar).
+- Configuración de montaje usada en ambos programas: fondo_100.mp4, subtitulos_30.mp4, centro \\.\DISPLAY1, lateral1 vacío, lateral2 vacío, silencio=false (%LOCALAPPDATA%\EscenaSync\montaje.xml, creada por Guardar durante las pruebas y borrada al terminar).
 
 Comparación
 - Base 0.2: EscenaSync.cs extraído de 8fbd9d53b3d6cbe658264089f6c80a259ba17ee1, compilado aparte a es002-tmp\base02\EscenaSyncBase02.exe. Ventana principal 870×720 DIP (856×713 px exteriores); tras «Ensayo en ventanas» abre dos ventanas de ensayo de 400×218 DIP.

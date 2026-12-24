@@ -1072,6 +1072,22 @@ sealed partial class Panel {
         return Ready && subtitlesDuration > 0 && duration > 0 && subtitlesDuration < duration - 0.05 && Current >= subtitlesDuration - 0.001;
     }
 
+    void PreviewState(bool sub, out string label, out int tone) {
+        tone = 0;
+        if (clock == null) {
+            if (failure == UiFailure.File || failure == UiFailure.Setup || failure == UiFailure.Disconnected) { label = "Sin señal"; tone = 3; }
+            else if (failure == UiFailure.OutputClosed) { label = "Salida cerrada"; tone = 2; }
+            else { label = "Sin archivo"; tone = 0; }
+            return;
+        }
+        if (!Ready) { label = "Cargando…"; tone = 2; return; }
+        if (sub && SubEnded()) { label = "Subtítulos finalizados"; tone = 2; return; }
+        if (atEnd) { label = "Finalizado"; tone = 2; return; }
+        if (running && isBlack) { label = "Solo vista previa"; tone = 2; return; }
+        if (running) { label = "Reproduciendo"; tone = 1; return; }
+        if (!uiStarted) { label = "Preparado"; tone = 1; return; }
+        label = "En pausa"; tone = 2;
+    }
     void OutputState(int index, out string label, out int tone, out string flag) {
         bool subOutput = index > 0;
         if (clock == null) {
@@ -1090,12 +1106,12 @@ sealed partial class Panel {
             return;
         }
         if (subOutput && SubEnded()) { label = "Subtítulos finalizados"; tone = 2; flag = "FINALIZADO"; return; }
+        if (atEnd) { label = "Finalizado"; tone = 2; flag = "FIN"; return; }
         if (isBlack) {
             tone = 2; flag = "EN NEGRO";
             label = running ? "En negro · reproduciendo" : (uiStarted ? "En negro · en pausa" : "Preparada · en negro");
             return;
         }
-        if (atEnd) { label = "Finalizado"; tone = 1; flag = "FIN"; return; }
         if (running) { label = "Reproduciendo"; tone = 1; flag = "EN VIVO"; return; }
         label = uiStarted ? "En pausa" : "Lista · en negro"; tone = 2; flag = "EN PAUSA";
     }
@@ -1341,10 +1357,11 @@ sealed partial class Panel {
             else if (failure == UiFailure.OutputClosed) opPill.Amber("Salida cerrada");
             else opPill.Muted("Sin archivos");
         } else if (!ready) opPill.Amber("Preparando videos");
-        else if (isBlack && uiStarted) opPill.Amber("Negro activo");
+        else if (running && isBlack) opPill.Amber("Negro activo");
         else if (running) opPill.Aqua("En vivo · reproduciendo");
         else if (atEnd) opPill.Amber("Fin del video");
         else if (!uiStarted) opPill.Aqua("Preparado");
+        else if (isBlack) opPill.Amber("Negro activo");
         else opPill.Amber("En pausa");
 
         // Chips de cabecera del transporte
@@ -1380,21 +1397,17 @@ sealed partial class Panel {
             else if (failure == UiFailure.OutputClosed) { et = "Salida cerrada"; ed = "Vuelva a preparar el montaje"; }
             pvBgEmptyTitle.Text = et; pvBgEmptyText.Text = ed; pvSubEmptyTitle.Text = et; pvSubEmptyText.Text = ed;
         }
-        if (!clockExists) { pvBgChip.Muted("Sin archivo"); pvSubChip.Muted("Sin archivo"); }
-        else if (!ready) { pvBgChip.Amber("Cargando…"); pvSubChip.Amber("Cargando…"); }
-        else {
-            if (subEnded) pvSubChip.Amber("Subtítulos finalizados");
-            else if (isBlack) pvSubChip.Amber("Solo vista previa");
-            else if (running) pvSubChip.Aqua("Reproduciendo");
-            else if (!uiStarted) pvSubChip.Aqua("Preparado");
-            else pvSubChip.Amber("En pausa");
-            if (isBlack) pvBgChip.Amber("Solo vista previa");
-            else if (running) pvBgChip.Aqua("Reproduciendo");
-            else if (atEnd) pvBgChip.Amber("Finalizado");
-            else if (!uiStarted) pvBgChip.Aqua("Preparado");
-            else pvBgChip.Amber("En pausa");
-        }
-        if (clockExists && isBlack) {
+        string pvBgLabel, pvSubLabel; int pvBgTone, pvSubTone;
+        PreviewState(false, out pvBgLabel, out pvBgTone);
+        PreviewState(true, out pvSubLabel, out pvSubTone);
+        ApplyTone(pvBgChip, pvBgLabel, pvBgTone);
+        ApplyTone(pvSubChip, pvSubLabel, pvSubTone);
+        if (clockExists && atEnd) {
+            previewNote.Visibility = Visibility.Visible;
+            previewNote.Background = Theme.AmberSoft; previewNote.BorderBrush = Theme.AmberBorder;
+            previewNoteText.Foreground = Theme.Frozen(255, 227, 184);
+            previewNoteText.Text = "FIN DEL VIDEO DE FONDOS · las salidas quedan en negro. Use Inicio o retroceda para volver a mostrarlas.";
+        } else if (clockExists && isBlack) {
             previewNote.Visibility = Visibility.Visible;
             previewNote.Background = Theme.AmberSoft; previewNote.BorderBrush = Theme.AmberBorder;
             previewNoteText.Foreground = Theme.Frozen(255, 227, 184);

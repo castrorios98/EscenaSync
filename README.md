@@ -25,13 +25,15 @@ En vivo use **Extender** en Windows. La pantalla primaria se reserva para el ope
 
 ## Estado
 
-Código fuente del prototipo. ES-002 implementa las vistas aprobadas ES-001B en WPF nativo sobre el motor 0.2, en la rama `freebuff/es-002-panel-wpf`, sin fusionar. El usuario confirmó en Windows el salto en pausa de la 0.2. Se probó con clips ficticios locales en ventanas de ensayo; **quedan pendientes** los proyectores físicos, las salidas múltiples, la escala real del SO a 150 % (el modo compacto se validó a 1280×720 DIP), el audio audible con instrumentación y la fluidez durante un ensayo completo con los dos MP4 reales. No usar por primera vez en una función. Sin telemetría, servicio remoto ni automatizaciones de pago.
+Código fuente del prototipo. ES-003 (rama `freebuff/es-003-estabilidad-ensayo`, sin fusionar) corrige los estados de las vistas previas en pausa, añade configuración aislada por `ESCENASYNC_CONFIG` y deja medición de saltos y script de ensayo de 45 min. ES-002 implementa las vistas aprobadas ES-001B en WPF nativo sobre el motor 0.2, en la rama `freebuff/es-002-panel-wpf`, sin fusionar. El usuario confirmó en Windows el salto en pausa de la 0.2. Se probó con clips ficticios locales en ventanas de ensayo; **quedan pendientes** los proyectores físicos, las salidas múltiples, la escala real del SO a 150 % (el modo compacto se validó a 1280×720 DIP), el audio audible con instrumentación y la fluidez durante un ensayo completo con los dos MP4 reales. No usar por primera vez en una función. Sin telemetría, servicio remoto ni automatizaciones de pago.
 
 La reproducción usa un [reloj de WPF](https://learn.microsoft.com/dotnet/api/System.Windows.Media.MediaPlayer.Clock) compartido. No se publican aquí videos ni subtítulos de la iglesia.
 
 Vea también [la comparación de programas y el plan de rendimiento](docs/COMPARATIVA-Y-PRUEBAS.md) y [la revisión del prototipo, calibración y ensayo seguro](docs/ENSAYO-SEGURO-Y-CALIBRACION-20261224.md).
 
 ## Entregas — 24 dic 2026
+
+- [ES-003: estados en pausa, medición de saltos y ensayo reproducible](docs/ENTREGA-ES-003-20261224.md) · [scripts](docs/ES-003/) · [datos crudos](docs/datos-ES-003/) · [captura en pausa](docs/capturas-ES-003/pausa-75s-ambas-en-pausa.png). Rama `freebuff/es-003-estabilidad-ensayo`; sin fusionar; ensayo de 45 min pendiente.
 
 - [ES-002: implementación de la interfaz WPF aprobada](docs/ENTREGA-ES-002-20261224.md) · [capturas reales de la app](docs/capturas-ES-002/) · [datos de rendimiento](docs/rendimiento-ES-002/). Prepara y opera en vivo sobre el motor 0.2; rama `freebuff/es-002-panel-wpf`; sin fusionar.
 - [ES-001B: vistas previas en Operación y logo oficial](docs/ENTREGA-ES-001B-20261224.md). Ajustes visuales aprobados; rama `freebuff/es-001b-ajustes-visuales`; sin implementar WPF ni tocar el motor.

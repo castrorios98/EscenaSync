@@ -1,0 +1,12 @@
+seccion,objetivo_s,tiempo_s_objetivo,tiempo_reloj_s,prev_fondo,prev_sub,out_fondo,out_sub,desv_entre_canales_cuadros,working_set_mb,private_mb,cpu_s,ok,notas
+recursos,0,0.1,0.0,-1,-1,-1,-1,-1,162.5,371.2,1.4,si,
+checkpoint,0,0.1,0.0,6,6,5,5,0,170.4,378.7,1.6,si,
+checkpoint,15,15.2,15.0,454,454,453,454,1,149.5,344.6,4.8,si,
+recursos,0,20.2,20.0,-1,-1,-1,-1,-1,150.0,344.9,5.8,si,
+checkpoint,24,24.0,24.0,718,718,717,717,0,150.1,345.0,6.6,si,
+final,20.0,20.0,0.0,600,600,600,600,-1.0,,,si,
+final,10.0,10.0,0.7,300,300,300,300,0.0,,,si,
+final,70.0,70.0,0.7,2100,2100,2100,2100,0.0,,,si,
+final,0.0,0.0,0.7,0,0,0,0,0.0,,,si,
+final,0,0,0.0,-1,-1,-1,-1,-1,,,si,negro
+cierre,0,0,0,-1,-1,-1,-1,-1,154.1,,,si,proceso_vivo=False,duracion_total_s=31.0

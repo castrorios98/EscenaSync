@@ -75,9 +75,13 @@ sealed partial class Panel : Window {
     int generation;
     string topology;
     string preparedTopology;
-    static readonly string config = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "EscenaSync", "montaje.xml");
+    static readonly string config = ResolveConfig();
+    static string ResolveConfig() {
+        string custom = Environment.GetEnvironmentVariable("ESCENASYNC_CONFIG");
+        if (!string.IsNullOrWhiteSpace(custom)) return Path.GetFullPath(custom.Trim());
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "EscenaSync", "montaje.xml");
+    }
 
     public Panel() {
         Title = "EscenaSync · Control de escenario";
