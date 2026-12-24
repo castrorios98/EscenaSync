@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES-001 · Operación en vivo — Prisma Escena Sync</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="op" class="state-playing is-playing">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Prisma Escena Sync, volver a la lámina ES-001">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M19 7 L32 29 H6 Z" fill="#182736" stroke="#61e0c7" stroke-width="1.4"/>
+          <path d="M2 20 H13" stroke="#f2b65e" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M23.5 20 H38" stroke="#61e0c7" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M25 16.2 L36 11.5" stroke="#a9f5e7" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 23.8 L36 28.5" stroke="#b3a6ff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-kicker">PRISMA</span>
+        <span class="brand-name">Escena<em>Sync</em></span>
+      </span>
+    </a>
+    <nav class="modes" aria-label="Modo de trabajo">
+      <a class="mode" href="preparacion.html">
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></span>
+        <span><strong>Preparación</strong><small>Videos, pantallas y ensayo</small></span>
+      </a>
+      <a class="mode active" aria-current="page" href="operacion.html">
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span><strong>Operación en vivo</strong><small>Contador, transporte y salidas</small></span>
+      </a>
+    </nav>
+    <div class="top-status">
+      <span class="pill aqua" id="op-pill"><i class="dot"></i><span>En vivo · reproduciendo</span></span>
+      <span class="version">Prototipo 0.2 · ES-001 · datos ficticios</span>
+    </div>
+  </header>
+
+  <main class="op-main">
+    <section class="status-band aqua" id="status-band" aria-live="polite">
+      <span class="band-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8V4z"/></svg></span>
+      <div class="band-copy">
+        <div class="band-title" id="band-title">REPRODUCIENDO · UN SOLO RELOJ</div>
+        <div class="band-msg" id="band-msg">Ambos videos avanzan juntos. Una pista de audio desde fondos; subtítulos sin sonido hacia ambos laterales.</div>
+      </div>
+      <div class="band-meta">
+        <span><strong>Audio:</strong> fondo · 1 pista</span>
+        <span>Subtítulos ×2 · mismo reproductor</span>
+      </div>
+      <a class="btn band-action" id="band-action" href="preparacion.html?estado=sin-archivos">Ir a Preparación</a>
+    </section>
+
+    <section class="transport" aria-labelledby="h-transport">
+      <div class="tr-head">
+        <div>
+          <div class="tr-label" id="h-transport">TIEMPO COMÚN</div>
+          <div class="tr-sub">Un solo reloj mueve el fondo y el video de subtítulos de ambos laterales.</div>
+        </div>
+        <div class="tr-chips">
+          <span class="chip aqua" id="chip-bg">Fondos · en vivo</span>
+          <span class="chip violet" id="chip-sub">Subtítulos ×2 · en vivo</span>
+        </div>
+      </div>
+
+      <div class="timecode" role="timer" aria-label="Tiempo común de reproducción">
+        <span class="hours" id="tc-hours">00</span><span class="clock-sep">:</span><span class="main" id="tc-main">01:15</span><span class="total" id="tc-total">/ 00:04:30</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress" id="prog" role="slider" tabindex="0" aria-label="Avance del montaje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28">
+          <div class="fill" id="prog-fill" style="width:28%"></div>
+          <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="thumb" id="prog-thumb" style="left:28%"></div>
+        </div>
+        <div class="progress-labels"><span id="prog-current">00:01:15</span><span id="prog-end">00:04:30</span></div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Controles de reproducción">
+        <button class="tbtn icon" id="btn-restart" type="button" title="Volver al inicio de ambos videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 108-8H6"/><path d="M4 4v5h5"/></svg>
+          <small>Inicio</small>
+        </button>
+        <button class="tbtn jump" id="btn-back" type="button" title="Retrocede un minuto en ambos videos">
+          <span class="jump-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px"><path d="M11 6l-5 6 5 6M18 6l-5 6 5 6"/></svg>−1 min</span>
+          <small>Ambos videos</small>
+        </button>
+        <button class="tbtn play" id="btn-play" type="button">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8V4z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <span id="play-label">Pausar</span>
+        </button>
+        <button class="tbtn jump" id="btn-forward" type="button" title="Adelanta un minuto en ambos videos">
+          <span class="jump-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px"><path d="M13 6l5 6-5 6M6 6l5 6-5 6"/></svg>+1 min</span>
+          <small>Ambos videos</small>
+        </button>
+        <button class="tbtn black" id="btn-black" type="button" title="Oculta la imagen sin pausar ni silenciar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.2A9.8 9.8 0 0112 5c5.5 0 9 7 9 7a15.6 15.6 0 01-3.2 4M6.5 7.2A15.6 15.6 0 003 12s3.5 7 9 7a9.7 9.7 0 004.6-1.2"/></svg>
+          <span id="black-label">Negro</span>
+          <small>Oculta sin pausar</small>
+        </button>
+        <button class="tbtn stop" id="btn-stop" type="button" title="Cierra las salidas y detiene el montaje">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          <span>Detener salidas</span>
+          <small>Cierra el montaje</small>
+        </button>
+      </div>
+      <div class="tr-hint"><kbd>Esc</kbd> detiene las salidas<span class="dot-sep">·</span>Negro y pausa son controles separados<span class="dot-sep">·</span>Arrastre la barra para saltar</div>
+    </section>
+
+    <section class="op-outputs" aria-label="Estado de las salidas">
+      <div class="op-out" id="out-center">
+        <span class="op-out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <div class="op-out-copy"><div class="op-out-name">Centro · fondos</div><div class="op-out-meta">Pantalla 2 · 1920×1080 · una pista de audio</div></div>
+        <span class="chip aqua" id="out-chip-center">Reproduciendo</span>
+      </div>
+      <div class="op-out side" id="out-side1">
+        <span class="op-out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <div class="op-out-copy"><div class="op-out-name">Lateral 1 · subtítulos</div><div class="op-out-meta">Pantalla 3 · 1920×1080 · sin audio</div></div>
+        <span class="chip aqua" id="out-chip-side1">Reproduciendo</span>
+      </div>
+      <div class="op-out side" id="out-side2">
+        <span class="op-out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <div class="op-out-copy"><div class="op-out-name">Lateral 2 · subtítulos</div><div class="op-out-meta">Pantalla 4 · misma señal que Lateral 1</div></div>
+        <span class="chip aqua" id="out-chip-side2">Reproduciendo</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="review-bar" role="navigation" aria-label="Recorrido de la maqueta">
+  <span>Maqueta ES-001 · Operación</span>
+  <a href="operacion.html?estado=sin-archivos&demo=1" data-demo-state="sin-archivos">Sin archivos</a>
+  <a href="operacion.html?estado=preparado&demo=1" data-demo-state="preparado">Preparado</a>
+  <a href="operacion.html?estado=reproduciendo&demo=1" data-demo-state="reproduciendo">Reproduciendo</a>
+  <a href="operacion.html?estado=pausado&demo=1" data-demo-state="pausado">Pausado</a>
+  <a href="operacion.html?estado=negro&demo=1" data-demo-state="negro">Negro</a>
+  <a href="operacion.html?estado=error&demo=1" data-demo-state="error">Error / desconexión</a>
+  <a href="index.html">Índice</a>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

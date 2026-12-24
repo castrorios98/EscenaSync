@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES-001 · Propuesta visual — Prisma Escena Sync</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="sheet-page">
+<header class="sheet-nav">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M19 7 L32 29 H6 Z" fill="#182736" stroke="#61e0c7" stroke-width="1.4"/>
+        <path d="M2 20 H13" stroke="#f2b65e" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M23.5 20 H38" stroke="#61e0c7" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M25 16.2 L36 11.5" stroke="#a9f5e7" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M25 23.8 L36 28.5" stroke="#b3a6ff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-copy"><span class="brand-kicker">PRISMA</span><span class="brand-name">Escena<em>Sync</em></span></span>
+  </a>
+  <nav class="sheet-nav-links" aria-label="Vistas de la maqueta">
+    <a href="preparacion.html?demo=1">Preparación</a>
+    <a href="operacion.html?demo=1">Operación en vivo</a>
+    <a href="README.md">Guía de controles</a>
+    <a href="PLAN-WPF-ES-001.md">Plan WPF</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <section class="sheet-hero">
+    <div>
+      <span class="chip aqua">ES-001 · Propuesta visual</span>
+      <h1>Una consola de escena,<br><span>no un formulario.</span></h1>
+      <p class="sheet-lead">Rediseño visual del panel de Prisma Escena Sync. Mantiene el motor y el flujo de la 0.2: dos videos, un solo reloj, un solo audio y el mismo video de subtítulos en ambos laterales. Maqueta local para aprobación; no modifica código funcional ni reemplaza la app.</p>
+      <div class="sheet-meta">
+        Base <strong>dot/prototipo-windows</strong> · <strong>7fb7aec</strong> → HEAD verificado <strong>638d570</strong><br>
+        Rama <strong>freebuff/es-001-diseno-panel</strong> · Sin fusión · Datos ficticios · 1440×900 DIP
+      </div>
+    </div>
+    <div class="sheet-badge">
+      <span class="pill amber"><i class="dot"></i>Para aprobación visual de Andrés</span>
+      <small>No implementada en WPF todavía</small>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-plates">
+    <h2 id="h-plates">Láminas principales</h2>
+    <p>Dos modos separados. Preparación ordena archivos, pantallas, estado de salidas y ensayo. Operación concentra el contador común, la barra de avance y los controles de vivo.</p>
+    <div class="plates">
+      <a class="plate" href="preparacion.html">
+        <img src="capturas/preparacion-100.png" alt="Vista de Preparación: videos de fondo y subtítulos, pantallas asignadas, estado de salidas y acciones para probar y preparar.">
+        <span class="plate-copy">
+          <span><strong>Preparación</strong><small>Videos · pantallas · estado de salidas · probar y guardar</small></span>
+          <span class="go">Abrir vista →</span>
+        </span>
+      </a>
+      <a class="plate" href="operacion.html">
+        <img src="capturas/operacion-100.png" alt="Vista de Operación en vivo: contador común 01:15, barra de avance, botones −1 min, Pausar, +1 min, Negro y Detener salidas, con estado de las tres salidas.">
+        <span class="plate-copy">
+          <span><strong>Operación en vivo</strong><small>Contador · barra · reproducir/pausar · ±1 min · Negro · detener</small></span>
+          <span class="go">Abrir vista →</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-states">
+    <h2 id="h-states">Estados previstos</h2>
+    <p>La misma consola cambia de estado sin ocultar si el montaje está listo o tiene un error. Cada tarjeta abre la maqueta en ese estado.</p>
+    <div class="state-grid">
+      <a class="state-card grey" href="operacion.html?estado=sin-archivos&demo=1">
+        <span class="swatch">00:00 / 00:00</span>
+        <strong>Sin archivos</strong>
+        <small>Transporte bloqueado. Acción clara para ir a Preparación.</small>
+      </a>
+      <a class="state-card aqua" href="operacion.html?estado=preparado&demo=1">
+        <span class="swatch">00:00 / 04:30</span>
+        <strong>Preparados</strong>
+        <small>Ambos videos listos. Salidas en negro hasta reproducir.</small>
+      </a>
+      <a class="state-card aqua" href="operacion.html?estado=reproduciendo&demo=1">
+        <span class="swatch">01:15 / 04:30</span>
+        <strong>Reproduciendo</strong>
+        <small>Un reloj para ambos videos. Una pista de audio desde fondos.</small>
+      </a>
+      <a class="state-card amber" href="operacion.html?estado=pausado&demo=1">
+        <span class="swatch">01:15 / 04:30</span>
+        <strong>Pausados</strong>
+        <small>Salto ±1 min disponible en pausa. Mantiene el cuadro actualizado.</small>
+      </a>
+      <a class="state-card red" href="operacion.html?estado=error&demo=1">
+        <span class="swatch">ERROR</span>
+        <strong>Error / desconexión</strong>
+        <small>Alerta persistente, salidas cerradas y retorno a Preparación.</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flujo de configuración en la maqueta</h2>
+    <p>Recorrido demostrativo en tres momentos. El objetivo sigue siendo configurar en menos de cinco minutos, pero no se ha cronometrado con un operador ni se declara probado.</p>
+    <div class="flow-demo">
+      <div class="flow-step">
+        <span class="n">PASO 01</span>
+        <strong>Sin archivos</strong>
+        <p>El operador ve dos zonas para arrastrar o elegir el MP4 de fondos y el de subtítulos. Aún no hay pantallas asignadas.</p>
+        <a href="preparacion.html?estado=sin-archivos&demo=1">Ver estado inicial →</a>
+      </div>
+      <div class="flow-step">
+        <span class="n">PASO 02</span>
+        <strong>Videos cargados</strong>
+        <p>Los archivos se verifican. «Identificar pantallas» muestra un número grande en cada monitor físico y luego se asigna centro, lateral 1 y lateral 2.</p>
+        <a href="preparacion.html?estado=archivos&demo=1">Ver asignación →</a>
+      </div>
+      <div class="flow-step">
+        <span class="n">PASO 03</span>
+        <strong>Listo para preparar</strong>
+        <p>Cada salida muestra su estado. «Probar en ventanas» permite ensayar con un solo monitor; «Guardar montaje» conserva rutas y pantallas; «Preparar salidas» abre el modo en vivo.</p>
+        <a href="preparacion.html?estado=preparado&demo=1">Ver montaje listo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-scale">
+    <h2 id="h-scale">Escalado 100 % / 150 %</h2>
+    <p>La maqueta se dibuja en unidades independientes del dispositivo (DIP), igual que WPF. A 150 % en una pantalla 1920×1080 quedan 1280×720 DIP útiles: se compactan cabecera, márgenes y textos de ayuda; los controles de vivo siguen visibles sin desplazamiento y Preparación conserva sus acciones principales. Las capturas siguientes son de 1920×1080 píxeles a escala 1,5.</p>
+    <div class="plates-scale">
+      <a class="plate" href="capturas/preparacion-150.png">
+        <img src="capturas/preparacion-150.png" alt="Preparación a escala 150 por ciento en 1920 por 1080 píxeles; todo el montaje visible sin scroll.">
+        <span class="plate-copy"><span><strong>Preparación · 150 %</strong><small>1280×720 DIP útiles · datos ficticios</small></span><span class="go">Ver captura →</span></span>
+      </a>
+      <a class="plate" href="capturas/operacion-150.png">
+        <img src="capturas/operacion-150.png" alt="Operación en vivo a escala 150 por ciento en 1920 por 1080 píxeles; contador y controles completos.">
+        <span class="plate-copy"><span><strong>Operación · 150 %</strong><small>1280×720 DIP útiles · datos ficticios</small></span><span class="go">Ver captura →</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-docs">
+    <h2 id="h-docs">Documentación de la entrega</h2>
+    <div class="doc-links">
+      <a class="doc-link" href="README.md">
+        <strong>Guía de maqueta y controles</strong>
+        <small>Controles, estados, accesibilidad, escalado 100 %/150 % y límites de la propuesta.</small>
+        <span>README.md</span>
+      </a>
+      <a class="doc-link" href="PLAN-WPF-ES-001.md">
+        <strong>Plan para pasar a WPF</strong>
+        <small>Separación visual/motor, plantillas ligeras, estados y verificación del salto 01:15→00:15 en pausa.</small>
+        <span>PLAN-WPF-ES-001.md</span>
+      </a>
+      <a class="doc-link" href="../../ENTREGA-ES-001-20261224.md">
+        <strong>Entrega y verificación</strong>
+        <small>Motor intacto, archivos añadidos, rama, SHA remoto y siguiente paso de aprobación.</small>
+        <span>docs/ENTREGA-ES-001-20261224.md</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="sheet-note">
+    <strong>Alcance:</strong> esta entrega es solo visual y documental. No cambia <code>EscenaSync.cs</code>, el reloj compartido ni la reproducción. La escuadra de calibración (issue #2) aparece como acceso deshabilitado y rotulado «lote aparte»; no simula funcionar. No se usaron videos reales ni se tocaron pantallas, dependencias, <code>main</code> ni despliegues.
+  </div>
+</main>
+</body>
+</html>

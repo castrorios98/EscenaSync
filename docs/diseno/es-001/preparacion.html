@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES-001 · Preparación — Prisma Escena Sync</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="prep" class="prep-page">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Prisma Escena Sync, volver a la lámina ES-001">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M19 7 L32 29 H6 Z" fill="#182736" stroke="#61e0c7" stroke-width="1.4"/>
+          <path d="M2 20 H13" stroke="#f2b65e" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M23.5 20 H38" stroke="#61e0c7" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M25 16.2 L36 11.5" stroke="#a9f5e7" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M25 23.8 L36 28.5" stroke="#b3a6ff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-kicker">PRISMA</span>
+        <span class="brand-name">Escena<em>Sync</em></span>
+      </span>
+    </a>
+    <nav class="modes" aria-label="Modo de trabajo">
+      <a class="mode active" aria-current="page" href="preparacion.html">
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></span>
+        <span><strong>Preparación</strong><small>Videos, pantallas y ensayo</small></span>
+      </a>
+      <a class="mode" href="operacion.html">
+        <span class="mode-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5l4 2.5-4 2.5z" fill="currentColor" stroke="none"/></svg></span>
+        <span><strong>Operación en vivo</strong><small>Contador, transporte y salidas</small></span>
+      </a>
+    </nav>
+    <div class="top-status">
+      <span class="pill aqua" id="prep-pill"><i class="dot"></i><span>Montaje preparado</span></span>
+      <span class="version">Prototipo 0.2 · ES-001 · datos ficticios</span>
+    </div>
+  </header>
+
+  <main class="prep-main">
+    <div class="prep-col">
+      <section class="card" aria-labelledby="h-videos">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-num">01</span><h2 id="h-videos">Videos del montaje</h2></div>
+            <p class="sec-sub">Dos archivos MP4 locales. El fondo va al centro; el mismo video de subtítulos alimenta ambos laterales.</p>
+          </div>
+        </div>
+        <div class="dropzones">
+          <div class="dropzone loaded" id="dz-bg" data-dz="bg">
+            <div class="dz-top"><span class="role-tag"><i></i>Fondo</span><span class="role-hint">Pantalla central</span></div>
+            <div class="dz-body">
+              <span class="file-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></svg></span>
+              <div class="file-text">
+                <span class="file-name" id="name-bg">fondo-escena-01.mp4</span>
+                <span class="file-meta" id="meta-bg">MP4 · 1920×1080 · 00:04:30 · 30 fps</span>
+              </div>
+            </div>
+            <div class="dz-foot">
+              <span class="dz-empty-note" id="note-bg">Archivo local verificado</span>
+              <span style="display:flex;align-items:center;gap:8px"><span class="chip aqua" id="chip-bg">Listo</span><button class="link-btn" type="button">Cambiar</button></span>
+            </div>
+          </div>
+          <div class="dropzone side loaded" id="dz-sub" data-dz="sub">
+            <div class="dz-top"><span class="role-tag side"><i></i>Subtítulos</span><span class="role-hint">Laterales 1 y 2</span></div>
+            <div class="dz-body">
+              <span class="file-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h6"/></svg></span>
+              <div class="file-text">
+                <span class="file-name" id="name-sub">subtitulos-escena-01.mp4</span>
+                <span class="file-meta" id="meta-sub">MP4 · 1920×1080 · 00:04:30 · 30 fps</span>
+              </div>
+            </div>
+            <div class="dz-foot">
+              <span class="dz-empty-note" id="note-sub">Un reproductor para dos laterales</span>
+              <span style="display:flex;align-items:center;gap:8px"><span class="chip aqua" id="chip-sub">Listo</span><button class="link-btn" type="button">Cambiar</button></span>
+            </div>
+          </div>
+        </div>
+        <div class="audio-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8 8 0 010 12"/></svg>
+          <div class="audio-copy">
+            <strong>Audio de una sola pista</strong>
+            <small>Solo el video de fondos lleva sonido. Los subtítulos se muestran sin audio en ambos laterales.</small>
+          </div>
+          <label class="switch"><input type="checkbox"><span class="track" aria-hidden="true"></span>Silenciar fondo</label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-screens">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-num">02</span><h2 id="h-screens">Pantallas y salidas</h2></div>
+            <p class="sec-sub">La pantalla principal queda libre para el operador. Lateral 2 es opcional y comparte la señal de subtítulos de Lateral 1.</p>
+          </div>
+        </div>
+        <div class="outputs-list">
+          <div class="out-row" id="row-center">
+            <span class="out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <div class="out-info"><div class="out-name">Centro <span class="subtle">· video de fondos</span></div><div class="out-meta" id="screen-center">Pantalla 2 · 1920×1080</div></div>
+            <span class="chip aqua" id="outchip-center">Asignada</span>
+          </div>
+          <div class="out-row side" id="row-side1">
+            <span class="out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <div class="out-info"><div class="out-name">Lateral 1 <span class="subtle">· video de subtítulos</span></div><div class="out-meta" id="screen-side1">Pantalla 3 · 1920×1080</div></div>
+            <span class="chip aqua" id="outchip-side1">Asignada</span>
+          </div>
+          <div class="out-row side" id="row-side2">
+            <span class="out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <div class="out-info"><div class="out-name">Lateral 2 <span class="subtle">· opcional, misma señal</span></div><div class="out-meta" id="screen-side2">Pantalla 4 · 1920×1080 · misma señal que Lateral 1</div></div>
+            <span class="chip violet" id="outchip-side2">Compartida</span>
+          </div>
+          <div class="out-row reserved">
+            <span class="out-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3M9 10.5V9a3 3 0 016 0v1.5"/></svg></span>
+            <div class="out-info"><div class="out-name">Pantalla 1 <span class="subtle">· principal</span></div><div class="out-meta">Reservada para el panel de control · no se usa como salida</div></div>
+          </div>
+        </div>
+        <div class="screen-actions">
+          <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>Identificar pantallas</button>
+          <span title="Escuadra de calibración: lote separado, issue #2. No disponible en esta entrega.">
+            <button class="btn ghost btn-lock" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4h16v16H4zM4 9h16M9 4v16"/></svg>Escuadra de calibración<span class="chip violet">Issue #2 · lote aparte</span></button>
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <div class="prep-col">
+      <section class="card" aria-labelledby="h-outputs">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><h2 id="h-outputs">Estado de cada salida</h2></div>
+            <p class="sec-sub" style="margin-left:0">Las salidas permanecen en negro hasta reproducir.</p>
+          </div>
+          <span class="chip amber">3 salidas · en negro</span>
+        </div>
+        <div class="prep-alert" id="prep-alert" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17.2v.2"/></svg>
+          <span id="prep-alert-text"></span>
+        </div>
+        <div class="out-tiles">
+          <div class="out-tile" id="tile-center">
+            <div class="screen-preview ready" id="preview-center" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 15H4l8-15z"/></svg>
+              <span class="tile-flag" id="flag-center">EN NEGRO</span>
+            </div>
+            <strong>Centro</strong><small id="state-center">Lista · en negro</small>
+          </div>
+          <div class="out-tile" id="tile-side1">
+            <div class="screen-preview ready" id="preview-side1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 15H4l8-15z"/></svg>
+              <span class="tile-flag" id="flag-side1">EN NEGRO</span>
+            </div>
+            <strong>Lateral 1</strong><small id="state-side1">Lista · en negro</small>
+          </div>
+          <div class="out-tile" id="tile-side2">
+            <div class="screen-preview ready" id="preview-side2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 15H4l8-15z"/></svg>
+              <span class="tile-flag" id="flag-side2">EN NEGRO</span>
+            </div>
+            <strong>Lateral 2</strong><small id="state-side2">Lista · en negro</small>
+          </div>
+        </div>
+        <p class="dz-empty-note" style="margin:12px 0 0">Lateral 1 y Lateral 2 muestran el mismo video de subtítulos. Si ambos usan un distribuidor HDMI, asigne solo Lateral 1.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-check">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><h2 id="h-check">Antes de operar</h2></div>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li id="chk-files"><span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span>Dos archivos MP4 locales<small>El fondo y los subtítulos se abren sin errores.</small></span></li>
+          <li id="chk-screens"><span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span>Pantallas asignadas sin usar la principal<small>Compruebe el orden con «Identificar pantallas».</small></span></li>
+          <li id="chk-duration"><span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span>Duraciones compatibles<small>Fondo y subtítulos: 04:30 cada uno.</small></span></li>
+          <li id="chk-black" class="warn"><span class="check-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Ensayo pendiente de salidas físicas<small>Use «Probar en ventanas» antes de abrir los proyectores.</small></span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="prep-foot">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <ol class="flow" aria-label="Pasos de preparación">
+        <li id="flow-files" class="done"><span class="step-dot">1</span>Videos</li>
+        <li class="sep" aria-hidden="true"></li>
+        <li id="flow-screens" class="done"><span class="step-dot">2</span>Pantallas</li>
+        <li class="sep" aria-hidden="true"></li>
+        <li id="flow-run"><span class="step-dot">3</span>Probar y guardar</li>
+      </ol>
+      <span class="prep-foot-meta" id="prep-summary">2 videos · 3 salidas · 1 pista de audio</span>
+    </div>
+    <div class="foot-actions">
+      <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 9.5l3.5 2-3.5 2z" fill="currentColor" stroke="none"/><path d="M8 20h8"/></svg>Probar en ventanas</button>
+      <button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h7V4M8 20v-6h8v6"/></svg>Guardar montaje</button>
+      <button class="btn primary" id="btn-prepare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l12 8-12 8V4z" fill="currentColor" stroke="none"/></svg>Preparar salidas</button>
+    </div>
+  </footer>
+</div>
+
+<div class="review-bar" role="navigation" aria-label="Recorrido de la maqueta">
+  <span>Maqueta ES-001 · Preparación</span>
+  <a href="preparacion.html?estado=sin-archivos&demo=1" data-demo-state="sin-archivos">1 · Sin archivos</a>
+  <a href="preparacion.html?estado=archivos&demo=1" data-demo-state="archivos">2 · Videos cargados</a>
+  <a href="preparacion.html?estado=preparado&demo=1" data-demo-state="preparado">3 · Preparado</a>
+  <a href="preparacion.html?estado=error-archivo&demo=1" data-demo-state="error-archivo">Error de archivo</a>
+  <a href="preparacion.html?estado=desconexion&demo=1" data-demo-state="desconexion">Desconexión</a>
+  <a href="index.html">Índice</a>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
