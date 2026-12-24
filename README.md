@@ -34,6 +34,7 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 ## Entregas — 24 dic 2026
 
 - [ES-003: estados en pausa, medición de saltos y ensayo reproducible](docs/ENTREGA-ES-003-20261224.md) · [scripts](docs/ES-003/) · [datos crudos](docs/datos-ES-003/) · [captura en pausa](docs/capturas-ES-003/pausa-75s-ambas-en-pausa.png). Rama `freebuff/es-003-estabilidad-ensayo`; sin fusionar; ensayo de 45 min pendiente.
+- [ES-004: salidas limpias y cierre de regresiones](docs/ENTREGA-ES-004-20261224.md) · [evidencia corta](docs/evidencia-ES-004/) · [calibración #2 (propuesta)](docs/diseno/es-002-calibracion/). Rama `kilo/es-004-salidas-limpias`, creada desde `freebuff/es-003-estabilidad-ensayo` (`e442ab523d8e1d9b352e33d521a4cc333834733d`). Quita la barra blanca/bordes/título de las ventanas de ensayo (`WindowStyle.None`), verifica regresiones cortas con arnés y endurece el script de 45 min sin ejecutarlo. Sin fusionar; ensayo de 45 min pendiente de autorización separada.
 
 - [ES-002: implementación de la interfaz WPF aprobada](docs/ENTREGA-ES-002-20261224.md) · [capturas reales de la app](docs/capturas-ES-002/) · [datos de rendimiento](docs/rendimiento-ES-002/). Prepara y opera en vivo sobre el motor 0.2; rama `freebuff/es-002-panel-wpf`; sin fusionar.
 - [ES-001B: vistas previas en Operación y logo oficial](docs/ENTREGA-ES-001B-20261224.md). Ajustes visuales aprobados; rama `freebuff/es-001b-ajustes-visuales`; sin implementar WPF ni tocar el motor.

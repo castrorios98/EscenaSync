@@ -491,6 +491,15 @@ class Harness {
             }
             Thread.Sleep(250);
         }
+        // Si falta algun checkpoint (interrupcion o salida temprana), declarar incompleta, no PASS.
+        foreach (string cp in cps) {
+            if (!cpDone.Contains(cp)) {
+                failed = true;
+                Log("INCOMPLETA: falto checkpoint " + cp + " min.");
+                string row = string.Format(CultureInfo.InvariantCulture, "incompleto,0,{0},0,-1,-1,-1,-1,-1,,,{1},faltan-checkpoints", cp, "no");
+                try { File.AppendAllText(csv, row + "\n", new UTF8Encoding(false)); } catch { }
+            }
+        }
         // Cambio final: pausa, 35:00 -> 34:00, +1 min, Inicio, Negro y comprobaciones.
         Invoke("Pausar"); Thread.Sleep(350);
         double jf = double.Parse(O("jump_from", "2100"), CultureInfo.InvariantCulture);

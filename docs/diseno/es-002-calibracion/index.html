@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ES-002 · Escuadra de calibración (propuesta) — Prisma Escena Sync</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="sheet-page">
+<header class="sheet-nav">
+  <a class="brand" href="#">
+    <img class="brand-logo" src="../es-001/assets/prisma-logo.svg" alt="" width="44" height="44">
+    <span class="brand-copy"><span class="brand-kicker">PRISMA</span><span class="brand-name">Escena<em>Sync</em></span></span>
+  </a>
+  <nav class="sheet-nav-links" aria-label="Vistas de la maqueta">
+    <a class="active" href="index.html">Escuadra de calibración</a>
+    <a href="../../entendimiento/README.md">Inicio</a>
+  </nav>
+</header>
+
+<main class="sheet">
+  <section class="sheet-hero">
+    <div>
+      <span class="chip aqua">ES-002 · Issue #2 · lote aparte</span>
+      <h1>Escuadra de calibración previa a presentación<br><span>guías sobre la salida, nunca dentro del video en vivo.</span></h1>
+      <p class="sheet-lead">Maqueta ligera para aprobación de Andrés. Patrón de calibración (marco, esquinas y cruz central), selector de salida, ajuste de posición y escala con proporción preservada, restablecer y finalizar. Sin motor 3D, sin reproductor nuevo, sin cambios al motor WPF. Datos y capturas ficticios.</p>
+      <div class="sheet-meta">
+        Base <strong>freebuff/es-001b-ajustes-visuales</strong> · Identidad ES-001B · Sin implementar en WPF todavía · Rama <strong>kilo/es-004-salidas-limpias</strong>
+      </div>
+    </div>
+    <div class="sheet-badge">
+      <span class="pill violet"><i class="dot"></i>Para aprobación de Andrés</span>
+      <small>Propuesta de diseño · no es código de producción</small>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-mockup">
+    <h2 id="h-mockup">Maqueta: patrón de calibración sobre una salida</h2>
+    <p>La escuadra se dibuja como una <strong>capa de guías sobre la salida</strong> (Centro, Lateral 1 o Lateral 2). Se activa solo en modo preparación/pausa y desaparece al finalizar o al pasar a vivo. <strong>No se incrusta en ningún archivo ni modifica el video en vivo.</strong></p>
+    <div class="mock-wrap">
+      <div class="output-screen" id="screen">
+        <!-- Simulación de video en vivo (ficticio): bandas en movimiento. Las guías van POR ENCIMA, sin tocar los píxeles del video. -->
+        <div class="video-sim" id="video"></div>
+        <svg class="guides" id="guides" preserveAspectRatio="none">
+          <defs>
+            <marker id="corner" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+              <path d="M 1 1 L 6 6 L 1 11" stroke="var(--aqua)" stroke-width="3" fill="none"/>
+            </marker>
+          </defs>
+          <!-- Marco exterior -->
+          <rect class="frame" x="2" y="2" width="96%" height="96%" fill="none" stroke="var(--aqua)" stroke-width="2" stroke-dasharray="6 4" opacity=".85"/>
+          <!-- Esquinas -->
+          <line class="corner" x1="12" y1="12" x2="34" y2="12" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="12" y1="12" x2="12" y2="34" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="88" y1="12" x2="66" y2="12" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="88" y1="12" x2="88" y2="34" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="12" y1="88" x2="34" y2="88" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="12" y1="88" x2="12" y2="66" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="88" y1="88" x2="66" y2="88" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <line class="corner" x1="88" y1="88" x2="88" y2="66" stroke="var(--aqua)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cruz central -->
+          <line class="cross" x1="45" y1="50" x2="55" y2="50" stroke="var(--aqua)" stroke-width="2.5" stroke-linecap="round"/>
+          <line class="cross" x1="50" y1="45" x2="50" y2="55" stroke="var(--aqua)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="cross" cx="50" cy="50" r="2.5" fill="var(--aqua)"/>
+        </svg>
+        <div class="output-label" id="outlabel">Salida: Centro · fondos</div>
+        <div class="guide-hint">Marco · esquinas · cruz central — guías de calibración, no vídeo</div>
+      </div>
+      <div class="controls">
+        <div class="ctl-group">
+          <label class="ctl-title">Selector de salida</label>
+          <div class="seg">
+            <button class="seg-btn sel" data-out="0">Centro</button>
+            <button class="seg-btn" data-out="1">Lateral 1</button>
+            <button class="seg-btn" data-out="2">Lateral 2</button>
+          </div>
+          <p class="ctl-note">Lateral 1 y Lateral 2 comparten el mismo video de subtítulos. Si un distribuidor HDMI duplica un lateral, ambas pantallas reciben una sola señal y <strong>no pueden calibrarse por separado desde software</strong>: una corrección afecta al duplicado.</p>
+        </div>
+        <div class="ctl-group">
+          <label class="ctl-title">Posición y escala (proporción preservada)</label>
+          <div class="row"><label>X</label><input type="range" id="sx" min="-30" max="30" value="0"><span id="vx">0 %</span></div>
+          <div class="row"><label>Y</label><input type="range" id="sy" min="-30" max="30" value="0"><span id="vy">0 %</span></div>
+          <div class="row"><label>Escala</label><input type="range" id="sc" min="50" max="130" value="100"><span id="vc">100 %</span></div>
+          <div class="row check"><label><input type="checkbox" id="lock" checked> Mantener proporción (ancho × alto)</label></div>
+        </div>
+        <div class="ctl-actions">
+          <button class="btn ghost" id="btnReset">Restablecer</button>
+          <button class="btn primary" id="btnFinish">Finalizar (ocultar guías)</button>
+        </div>
+        <div class="ctl-state" id="stateguide">Guías visibles · modo preparación</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-reglas">
+    <h2 id="h-reglas">Cómo se comporta la propuesta</h2>
+    <div class="cols2">
+      <div>
+        <h3>Guías fuera del video en vivo</h3>
+        <ul>
+          <li>El patrón (marco, esquinas, cruz) es una capa SVG por encima del reproductor; los píxeles del video nunca se sobrescriben.</li>
+          <li>Al pasar a vivo (Reproducir) o al pulsar «Finalizar», la capa de guías se oculta y la salida muestra solo el video sobre fondo negro.</li>
+          <li>«Negro» tiene prioridad en vivo: con Negro activo las guías no se muestran y la salida permanece negra.</li>
+          <li>La escala y posición se ajustan en unidades físicas de la salida asignada (DPI por monitor), conservando la proporción del contenido; se muestran bandas negras cuando el aspecto no coincide, sin estirar ni recortar.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Splitter que duplica un lateral</h3>
+        <ul>
+          <li>Centro, Lateral 1 y Lateral 2 son salidas lógicas independientes del prototipo.</li>
+          <li>Si Lateral 1 y Lateral 2 van a un distribuidor HDMI que duplica una sola señal, ambas pantallas muestran la misma imagen y comparten una única calibración de software.</li>
+          <li>No se ofrece calibrar cada lateral por separado desde software cuando comparten señal física; cualquier ajuste se aplica al duplicado y debe verificarse físicamente en el proyector.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-section" aria-labelledby="h-estado">
+    <h2 id="h-estado">Estado y siguientes pasos</h2>
+    <p>Esta es una <strong>maqueta para aprobación</strong>, no una implementación. No se toca EscenaSync.cs, no se añade reproductor ni reloj, no hay motor 3D. Si Andrés aprueba el patrón, el siguiente lote implementa la escuadra en WPF sobre la salida seleccionada, activa solo en preparación/pausa, y la deja fuera del video en vivo.</p>
+    <div class="doc-links">
+      <a class="doc-link" href="../../../ENTREGA-ES-002-20261224.md"><strong>Entrega ES-002</strong><small>interfaz WPF aprobada sobre motor 0.2</small><span>docs/ENTREGA-ES-002-20261224.md</span></a>
+      <a class="doc-link" href="../../../ENSAYO-SEGURO-Y-CALIBRACION-20261224.md"><strong>Revisión de calibración y ensayo seguro</strong><small>issue #2, guía de calibración sin alterar el video</small><span>docs/ENSAYO-SEGURO-Y-CALIBRACION-20261224.md</span></a>
+    </div>
+  </section>
+
+  <div class="sheet-note">
+    <strong>Identidad ES-001B:</strong> logo oficial de Prisma (SVG blob 5d9f713d52129418917a99a69286888791471e0d, sin cambios de geometría ni color), paleta PRISMA (ámbar/aqua). Captura ficticia con datos ficticios; no hay video real de iglesia ni reproductor nuevo.
+  </div>
+</main>
+<script>
+(function(){
+  var screen = document.getElementById('screen');
+  var guides = document.getElementById('guides');
+  var video = document.getElementById('video');
+  var sx = document.getElementById('sx'), sy = document.getElementById('sy'), sc = document.getElementById('sc'), lock = document.getElementById('lock');
+  var vx = document.getElementById('vx'), vy = document.getElementById('vy'), vc = document.getElementById('vc');
+  var state = document.getElementById('stateguide');
+  var outlabel = document.getElementById('outlabel');
+  var finished = false;
+  var sxv=0, syv=0, scv=100;
+  function apply(){
+    if (finished) return;
+    var tx = sxv + 'px', ty = syv + 'px', s = scv/100;
+    guides.style.transform = 'translate('+tx+','+ty+') scale('+s+')';
+    guides.style.transformOrigin = '0 0';
+    vx.textContent = sxv + ' px'; vy.textContent = syv + ' px'; vc.textContent = scv + ' %';
+  }
+  [sx,sy,sc].forEach(function(el,i){
+    el.addEventListener('input', function(){
+      var val = parseInt(el.value,10);
+      if (i===0) sxv=val;
+      else if (i===1) syv=val;
+      else { scv=val; if(lock.checked){} }
+      apply();
+    });
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    sx.value=0; sy.value=0; sc.value=100; sxv=0; syv=0; scv=100; apply();
+  });
+  document.getElementById('btnFinish').addEventListener('click', function(){
+    finished = true;
+    guides.style.opacity = '0';
+    state.textContent = 'Guías ocultas · salida en vivo';
+    state.className = 'ctl-state done';
+    document.getElementById('btnFinish').disabled = true;
+  });
+  var segBtns = document.querySelectorAll('.seg-btn');
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      segBtns.forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      var names = ['Centro · fondos','Lateral 1 · subtítulos','Lateral 2 · subtítulos'];
+      outlabel.textContent = 'Salida: ' + names[b.dataset.out];
+    });
+  });
+  // animación ficticia de video en vivo (solo maqueta)
+  var t=0;
+  function frame(){
+    t += 0.02;
+    video.style.background = 'linear-gradient('+(t*40)+'deg, #0a1622, #14273a 35%, #0f1d2e 70%, #0a1622)';
+    video.style.backgroundSize = '200% 200%';
+    video.style.backgroundPosition = (50 + Math.sin(t)*10) + '% ' + (50 + Math.cos(t)*10) + '%';
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

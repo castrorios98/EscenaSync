@@ -1,0 +1,6 @@
+label,canal_destino,objetivo_s,cuadro_objetivo,tiempo_reloj_ms,llamada_setvalue_ms,prev_fondo_ms,prev_sub_ms,out_fondo_ms,out_sub_ms,todos_ms,estable,notas
+es004-corta,prev+out,15,450,312.0,3.2,58.0,58.0,58.0,58.0,58.0,si,
+es004-corta,prev+out,5,150,161.0,0.9,138.0,138.0,239.0,138.0,239.0,si,
+es004-corta,prev+out,10,300,136.0,1.1,136.0,136.0,136.0,136.0,136.0,si,
+es004-corta,prev+out,20,600,134.0,1.0,51.0,51.0,133.0,51.0,133.0,si,
+es004-corta,prev+out,0,0,135.0,1.0,51.0,51.0,51.0,51.0,51.0,si,

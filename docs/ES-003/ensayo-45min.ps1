@@ -22,6 +22,26 @@ New-Item -ItemType Directory -Force -Path $work, $clips | Out-Null
 $log = Join-Path $work "ensayo-45min.log"
 function Log([string]$m) { $line = (Get-Date -Format "yyyy-MM-dd HH:mm:ss") + " " + $m; $line | Tee-Object -FilePath $log -Append }
 
+# Valida que un clip reutilizado (-SkipGenerate) no sea un archivo corto o previo
+# spacciado como clip de 45 min. Exige ~45 min, 1920x1080, 30 fps.
+function Validar-Clip([string]$path, [string]$rol) {
+  if (-not (Test-Path $path)) { throw "Falta el clip de ${rol}: $path" }
+  $raw = & "$Ffprobe" -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 $path
+  $w=$h=$null; $fps=0; $dur=0
+  foreach ($l in $raw) {
+    if ($l -match "^width=(\d+)$") { $w = [int]$matches[1] }
+    elseif ($l -match "^height=(\d+)$") { $h = [int]$matches[1] }
+    elseif ($l -match "^r_frame_rate=(\d+)/(\d+)$") { $fps = [int]$matches[1] / [int]$matches[2] }
+    elseif ($l -match "^r_frame_rate=(\d+)$") { $fps = [int]$matches[1] }
+    elseif ($l -match "^duration=([\d.]+)$") { $dur = [double]$matches[1] }
+  }
+  $notas = "dur={0:F0}s res={1}x{2} fps={3}" -f $dur,$w,$h,$fps
+  if ($dur -lt 2730) { throw "Clip de $rol demasiado corto ($notas); -SkipGenerate no acepta archivos cortos como si fuesen de 45 min." }
+  if ($w -ne 1920 -or $h -ne 1080) { throw "Clip de $rol no es 1920x1080 ($notas)." }
+  if ([Math]::Abs($fps - 30) -gt 0.5) { throw "Clip de $rol no es 30 fps ($notas)." }
+  Log ("Clip $rol valido: " + $notas)
+}
+
 if (-not (Test-Path $app)) { throw "Falta la app compilada: $app" }
 $kilo = Get-Process | Where-Object { $_.ProcessName -match 'kilo' }
 if ($kilo -and -not $AllowConcurrent) {
@@ -46,6 +66,10 @@ if (-not $SkipGenerate) {
   if (-not (Test-Path $sub)) { & "$work\ClipGen.exe" $sub $clipSeconds subtitulos $Ffmpeg 1200; if ($LASTEXITCODE -ne 0) { throw "Fallo ClipGen subtitulos" } }
 }
 if (-not (Test-Path $fondo) -or -not (Test-Path $sub)) { throw "Faltan clips en $clips" }
+if (-not $TestShort) {
+  Validar-Clip $fondo "fondo"
+  Validar-Clip $sub "subtitulos"
+}
 
 if ($TestShort) {
   $label = "corta-" + (Get-Date -Format "HHmmss")

@@ -9,6 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Automation;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
@@ -33,14 +34,15 @@ sealed class Output : Window {
         Background = Brushes.Black;
         ShowActivated = false;
         ShowInTaskbar = preview;
-        WindowStyle = preview ? WindowStyle.ToolWindow : WindowStyle.None;
-        ResizeMode = preview ? ResizeMode.CanResize : ResizeMode.NoResize;
+        WindowStyle = WindowStyle.None;
+        ResizeMode = ResizeMode.NoResize;
         Width = 480; Height = 300;
         picture.Source = image;
         var content = new Grid();
         content.Children.Add(picture);
         content.Children.Add(black);
         Content = content;
+        AutomationProperties.SetName(this, title);
         SetBlack(true);
     }
     public void SetBlack(bool on) {
@@ -252,8 +254,12 @@ sealed partial class Panel : Window {
                     w.Owner = this;
                     w.Width = Math.Min(400, (ActualWidth - 54) / 2);
                     w.Height = 218;
-                    w.Left = Left + 20 + i * (w.Width + 12);
-                    w.Top = Top + 54;
+                    double l = Left + 20 + i * (w.Width + 12);
+                    double t = Top + 54;
+                    var wa = Forms.Screen.PrimaryScreen.WorkingArea;
+                    l = Math.Max(wa.Left, Math.Min(l, wa.Right - w.Width));
+                    t = Math.Max(wa.Top, Math.Min(t, wa.Bottom - w.Height));
+                    w.Left = l; w.Top = t;
                 }
                 outputs.Add(w);
                 w.Closed += delegate {
