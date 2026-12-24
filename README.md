@@ -37,6 +37,8 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 - [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); [entrega publicada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/39fff57052a5f3e6b7ca3c6c0750b8d028c5ade2/docs/ENTREGA-ES-002-20261224.md) en rama independiente; previews y salto en pausa verificados en capturas de ensayo. Pendientes ensayo de 40+ min, latencia de cuadro, salidas físicas, audio y DPI reales.
 
+- [ES-003: estabilidad de presentación larga](docs/ENCARGO-ES-002-20261224.md#es-003--último-encargo-entregado-a-andrés-para-freebuff-24-dic-1057-cr): último encargo del lote; ejecución pendiente.
+
 ### Duración de las presentaciones
 
 Requisito del propietario: reproducir dos videos de **40 minutos o más** de principio a fin sin perder sincronía, sin límite artificial de duración. Clips breves solo para regresiones; realizar ensayo prolongado antes de uso en vivo. Véase [criterio de ES-002](docs/ENCARGO-ES-002-20261224.md#requisito-adicional-confirmado-por-andrés-24-dic-1040-cr). Pendiente de validación física.
