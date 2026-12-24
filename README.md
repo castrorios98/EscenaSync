@@ -14,6 +14,8 @@ Prototipo de Windows para teatro y presentaciones: el video de fondos va al cent
 
 En vivo use **Extender** en Windows. La pantalla primaria se reserva para el operador: tres proyectores conectados por separado requieren cuatro pantallas lógicas contando ese monitor; con un distribuidor para ambos laterales requieren tres. Para usar dos videos en una misma pantalla, el prototipo solo ofrece ventanas de ensayo, no mezcla ni mapeo.
 
+**Salida limpia:** centro y laterales, también en ventanas de ensayo, deben mostrar solo video sobre negro, sin barra blanca de título, borde, botones ni controles de Windows. Los controles quedan en el panel del operador; no recortar ni deformar el video. [Requisito y verificación pendiente](docs/ENCARGO-ES-002-20261224.md#salidas-de-video-sin-marco-de-windows-aclaración-de-andrés-24-dic-1157-cr).
+
 ## Comprobación antes de usar en escena
 
 - Probar con dos clips con el mismo contador visible. Pausar en 01:15 y pulsar −1 min: ambos deben mostrar 00:15. Reanudar, adelantar y repetir. Si los clips tienen desfase de origen, alinéelos antes de exportar: aún no hay ajuste fino en la app.
