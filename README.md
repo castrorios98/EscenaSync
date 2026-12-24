@@ -27,4 +27,4 @@ Código fuente del prototipo. El usuario confirmó el salto en pausa en Windows.
 
 La reproducción usa un [reloj de WPF](https://learn.microsoft.com/dotnet/api/System.Windows.Media.MediaPlayer.Clock) compartido. No se publican aquí videos ni subtítulos de la iglesia.
 
-Vea también [la comparación de programas y el plan de rendimiento](docs/COMPARATIVA-Y-PRUEBAS.md).
+Vea también [la comparación de programas y el plan de rendimiento](docs/COMPARATIVA-Y-PRUEBAS.md) y [la revisión del prototipo, calibración y ensayo seguro](docs/ENSAYO-SEGURO-Y-CALIBRACION-20261224.md).
