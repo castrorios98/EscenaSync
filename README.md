@@ -31,11 +31,11 @@ Vea también [la comparación de programas y el plan de rendimiento](docs/COMPAR
 
 ## Encargo preparado — 24 dic 2026
 
-- [ES-001: propuesta visual del panel](docs/ENCARGO-ES-001-20261224.md). Entregado al propietario; ejecución y resultados pendientes de confirmación.
+- [ES-001: propuesta visual del panel](docs/ENCARGO-ES-001-20261224.md). Maqueta entregada y revisada; histórico.
 
-- [Revisión ES-001](docs/REVISION-ES-001-20261224.md): candidata visual 361b6c4 contrastada; ES-001B aprobada, sin implementación aún.
+- [Revisión ES-001](docs/REVISION-ES-001-20261224.md): candidata visual 361b6c4 contrastada; ES-001B aprobada; implementada en rama de ensayo ES-002.
 
-- [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); encargo entregado, resultado pendiente.
+- [ES-002: implementación WPF autorizada](docs/ENCARGO-ES-002-20261224.md); [entrega publicada](https://github.com/castrorios98/Prisma-Escena-Sync/blob/39fff57052a5f3e6b7ca3c6c0750b8d028c5ade2/docs/ENTREGA-ES-002-20261224.md) en rama independiente; previews y salto en pausa verificados en capturas de ensayo. Pendientes ensayo de 40+ min, latencia de cuadro, salidas físicas, audio y DPI reales.
 
 ### Duración de las presentaciones
 
