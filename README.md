@@ -7,7 +7,7 @@ Reproductor de dos vídeos sincronizados para Windows: fondo central y subtítul
 - ES-006 a ES-009C: candidatos locales de validación, calibración, reemplazo de actos, protección de configuraciones de prueba y lectura de metadatos reales. Se conservaron las evidencias de fallos anteriores.
 - ES-010C: ensayo contractual breve de 25 segundos con clips sintéticos aprobado en evidencia (código 0, 11 filas de datos y 32 capturas). Se comprobaron sincronización, saltos, Negro y cierre de los procesos propios. No acredita el final natural del vídeo, una función de 45:30 ni proyectores físicos.
 - Ajustes de salida posteriores: ventana limpia y sin controles para el público, encaje en pantalla asignada y movimiento/redimensionamiento solo durante preparación; preflight de ensayo correcto. Falta verificar físicamente diferentes pantallas, DPI y configuraciones.
-- ES-011: candidata local con lista de actos y preparación de siguiente acto; compilación y regresiones heredadas reportadas. Sin ensayo físico ni capturas nuevas; requiere pruebas de identidad estable al reordenar, editar y reemplazar actos, persistencia, fallo seguro y conservación del encuadre.
+- ES-011: candidata histórica con lista de actos, **no utilizar en presentaciones**. ES-012 es la candidata local posterior con identidad estable de actos, duplicación y regresiones nuevas de preparación, reordenamiento, recuperación y persistencia. No cuenta con ensayo contractual actualizado ni prueba física, y todavía no está certificada para presentaciones.
 
 ## Experiencia aprobada
 
@@ -19,4 +19,4 @@ Reproductor de dos vídeos sincronizados para Windows: fondo central y subtítul
 
 ## Próxima validación
 
-Corregir y probar de forma aislada la lista de actos, verificar interfaz y salidas reales, y realizar un ensayo prolongado de 45:30 con autorización específica. La presentación real requiere validación física de proyectores, audio, encuadre y sincronía. Las entregas candidatas locales no se declaran publicadas, integradas ni certificadas por este registro.
+Cerrar ES-013 sobre la candidata ES-012, probar nueva versión de forma aislada, verificar interfaz y salidas reales, y realizar un ensayo contractual breve y prolongado de 45:30 con autorización específica. La presentación real requiere validación física de proyectores, audio, encuadre y sincronía. Las entregas candidatas locales no se declaran publicadas, integradas ni certificadas por este registro.
