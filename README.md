@@ -9,6 +9,8 @@ Reproductor de dos vídeos sincronizados para Windows: fondo central y subtítul
 - Ajustes de salida posteriores: ventana limpia y sin controles para el público, encaje en pantalla asignada y movimiento/redimensionamiento solo durante preparación; preflight de ensayo correcto. Falta verificar físicamente diferentes pantallas, DPI y configuraciones.
 - ES-011: candidata histórica con lista de actos, **no utilizar en presentaciones**. ES-012 es la candidata local posterior con identidad estable de actos, duplicación y regresiones nuevas de preparación, reordenamiento, recuperación y persistencia. No cuenta con ensayo contractual actualizado ni prueba física, y todavía no está certificada para presentaciones.
 
+- ES-013: candidata portable local. Prueba sintética breve aprobada y ensayo prolongado iniciado, pero detenido al detectarse un desfase fuera de la tolerancia de sincronización. **NO-GO para presentaciones reales** hasta corregir, revalidar en la nueva versión y comprobar salidas y audio físicos. No publicar ni recomendar la candidata para una función; mantener el programa anterior que ya funciona como respaldo.
+
 ## Experiencia aprobada
 
 1. Identificar pantallas y asignar fondo y subtítulos; conservar pantalla del operador.
@@ -19,4 +21,4 @@ Reproductor de dos vídeos sincronizados para Windows: fondo central y subtítul
 
 ## Próxima validación
 
-Cerrar ES-013 sobre la candidata ES-012, probar nueva versión de forma aislada, verificar interfaz y salidas reales, y realizar un ensayo contractual breve y prolongado de 45:30 con autorización específica. La presentación real requiere validación física de proyectores, audio, encuadre y sincronía. Las entregas candidatas locales no se declaran publicadas, integradas ni certificadas por este registro.
+Corregir la sincronización durante reproducción prolongada, proteger la configuración del operador con un perfil de ensayo independiente, y validar nueva versión de forma aislada, con nueva autorización para ensayos contractuales y verificación física de salidas. La presentación real requiere validación física de proyectores, audio, encuadre y sincronía. Las entregas candidatas locales no se declaran publicadas, integradas ni certificadas por este registro.
